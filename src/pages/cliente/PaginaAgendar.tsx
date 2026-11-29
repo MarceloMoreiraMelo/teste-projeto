@@ -1,3 +1,7 @@
+/*
+  PaginaAgendar.tsx
+  Conduz a escolha de serviço, profissional, horário e confirmação.
+*/
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Aviso, Botao, CampoData, Carregando, Cartao, Selecao, TituloSecao } from '../../components/common/index.ts'
@@ -15,6 +19,7 @@ import { converterDataBrasileiraParaISO, formatarDataBrasileira } from '../../ut
 import { formatarPreco } from '../../utils/moeda.ts'
 import estilos from './PaginaAgendar.module.css'
 
+// Converte uma data para ano-mês-dia no horário local.
 function dataLocal(data: Date): string {
   const ano = data.getFullYear()
   const mes = String(data.getMonth() + 1).padStart(2, '0')
@@ -22,10 +27,12 @@ function dataLocal(data: Date): string {
   return `${ano}-${mes}-${dia}`
 }
 
+// Escolhe uma mensagem simples quando uma operação falha.
 function erroEmTexto(erro: unknown): string {
   return erro instanceof Error ? erro.message : 'Não foi possível carregar os horários.'
 }
 
+// Apresenta a data do atendimento em dia, mês e ano.
 function formatarData(inicio: string): string {
   return new Intl.DateTimeFormat('pt-BR', {
     day: '2-digit',
@@ -34,6 +41,7 @@ function formatarData(inicio: string): string {
   }).format(new Date(inicio))
 }
 
+// Exibe o horário com relógio de 24 horas.
 function formatarHora(inicio: string): string {
   return new Intl.DateTimeFormat('pt-BR', {
     hour: '2-digit',
@@ -42,6 +50,7 @@ function formatarHora(inicio: string): string {
   }).format(new Date(inicio))
 }
 
+// Coordena a seleção de serviço, profissional, horário e confirmação.
 export function PaginaAgendar() {
   const navegar = useNavigate()
   const [parametros] = useSearchParams()
@@ -75,6 +84,7 @@ export function PaginaAgendar() {
   useEffect(() => {
     let ativo = true
 
+    // Busca serviços e profissionais disponíveis para o formulário.
     async function carregarOpcoes() {
       try {
         const [listaProcedimentos, listaProfissionais] = await Promise.all([
@@ -114,6 +124,7 @@ export function PaginaAgendar() {
     }
     const dataParaConsulta = dataISO
 
+    // Consulta os horários livres para as escolhas atuais.
     async function consultar() {
       try {
         const disponiveis = await consultarHorariosDisponiveis(dataParaConsulta, procedimentoId, profissionalId)
@@ -129,6 +140,7 @@ export function PaginaAgendar() {
     return () => { ativo = false }
   }, [dataISO, dataDentroDoLimite, procedimentoId, profissionalId])
 
+  // Valida as escolhas, salva o atendimento e atualiza os horários.
   async function confirmarAgendamento() {
     if (!usuario) {
       definirErro('Entre na sua conta para confirmar o agendamento.')

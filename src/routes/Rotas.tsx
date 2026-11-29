@@ -1,3 +1,7 @@
+/*
+  Rotas.tsx
+  Liga endereços do navegador às telas e limita o acesso por perfil.
+*/
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { RotaProtegida } from '../components/rotas/RotaProtegida.tsx'
 import { PaginaInicioPerfil } from '../pages/area/PaginaInicioPerfil.tsx'

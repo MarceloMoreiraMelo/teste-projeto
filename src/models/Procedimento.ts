@@ -1,3 +1,7 @@
+/*
+  Procedimento.ts
+  Define nome, duração, preço, imagem e estado de um serviço.
+*/
 import type { Entidade } from './Entidade.ts'
 
 export interface Procedimento extends Entidade {

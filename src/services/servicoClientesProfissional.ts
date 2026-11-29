@@ -1,3 +1,7 @@
+/*
+  servicoClientesProfissional.ts
+  Lista clientes com vínculo de atendimento do profissional.
+*/
 import type { Agendamento } from '../models/Agendamento.ts'
 import type { Usuario } from '../models/Usuario.ts'
 import {
@@ -16,6 +20,7 @@ export type ClienteVinculado = {
   anamneseCompartilhada: boolean
 }
 
+// Agrupa clientes com atendimentos válidos do profissional.
 export async function listarClientesVinculados(
   profissional: Usuario,
 ): Promise<ClienteVinculado[]> {

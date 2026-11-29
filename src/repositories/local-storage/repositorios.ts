@@ -1,3 +1,7 @@
+/*
+  repositorios.ts
+  Cria os repositórios locais usados pelos serviços.
+*/
 import type { Agendamento } from '../../models/Agendamento.ts'
 import type { Anamnese } from '../../models/Anamnese.ts'
 import type { BloqueioHorario } from '../../models/BloqueioHorario.ts'

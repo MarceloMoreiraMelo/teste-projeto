@@ -1,9 +1,14 @@
+/*
+  PaginaPerfil.tsx
+  Permite consultar e atualizar os dados do cliente.
+*/
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Aviso, Botao, CampoTexto, Cartao, TituloSecao } from '../../components/common/index.ts'
 import { useAutenticacao } from '../../hooks/useAutenticacao.ts'
 import estilos from './PaginaPerfil.module.css'
 
+// Carrega e permite atualizar os dados de contato do cliente.
 export function PaginaPerfil() {
   const navegar = useNavigate()
   const { usuario, atualizarPerfil } = useAutenticacao()
@@ -13,6 +18,7 @@ export function PaginaPerfil() {
   const [mensagem, definirMensagem] = useState<string | null>(null)
   const [salvando, definirSalvando] = useState(false)
 
+  // Valida nome e telefone e pede ao serviço para atualizar o perfil.
   async function enviar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault()
     definirErro(null)

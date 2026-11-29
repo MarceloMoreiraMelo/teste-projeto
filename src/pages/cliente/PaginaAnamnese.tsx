@@ -1,3 +1,7 @@
+/*
+  PaginaAnamnese.tsx
+  Permite preencher a ficha e controlar seu compartilhamento.
+*/
 import { useEffect, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Aviso, Botao, CampoTexto, Carregando, Cartao, TituloSecao } from '../../components/common/index.ts'
@@ -6,10 +10,12 @@ import { obterAnamnese, salvarAnamnese } from '../../services/servicoAnamnese.ts
 import type { Anamnese } from '../../models/Anamnese.ts'
 import estilos from './PaginaAnamnese.module.css'
 
+// Escolhe uma mensagem simples quando uma operação falha.
 function erroEmTexto(erro: unknown): string {
   return erro instanceof Error ? erro.message : 'Não foi possível salvar a anamnese.'
 }
 
+// Carrega e salva as respostas e autorizações da ficha.
 export function PaginaAnamnese() {
   const navegar = useNavigate()
   const { usuario } = useAutenticacao()
@@ -27,6 +33,7 @@ export function PaginaAnamnese() {
 
   useEffect(() => {
     let ativo = true
+    // Busca as respostas salvas e preenche o formulário.
     async function carregar() {
       if (!usuario) return
       try {
@@ -49,6 +56,7 @@ export function PaginaAnamnese() {
     return () => { ativo = false }
   }, [usuario])
 
+  // Valida as respostas e salva também as autorizações escolhidas.
   async function enviar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault()
     if (!usuario) return

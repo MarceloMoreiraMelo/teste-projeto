@@ -1,3 +1,7 @@
+/*
+  TituloSecao.tsx
+  Padroniza títulos e descrições das páginas.
+*/
 import estilos from './TituloSecao.module.css'
 
 /*
@@ -14,6 +18,7 @@ type PropriedadesTituloSecao = {
   nivel?: 'pagina' | 'secao'
 }
 
+// Apresenta o título e a descrição de uma seção.
 export function TituloSecao({ titulo, descricao, nivel = 'secao' }: PropriedadesTituloSecao) {
   return (
     <header className={estilos.bloco}>

@@ -1,3 +1,7 @@
+/*
+  Selecao.tsx
+  Cria uma lista de opções com rótulo acess?vel.
+*/
 import type { SelectHTMLAttributes } from 'react'
 import { juntarClasses } from '../../utils/juntarClasses.ts'
 import estilos from './Campo.module.css'
@@ -22,6 +26,7 @@ type PropriedadesSelecao = {
   mensagemErro?: string
 } & Omit<SelectHTMLAttributes<HTMLSelectElement>, 'id'>
 
+// Renderiza uma lista de opções com rótulo acessível.
 export function Selecao({
   id,
   rotulo,

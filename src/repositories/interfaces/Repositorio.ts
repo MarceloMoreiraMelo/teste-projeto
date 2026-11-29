@@ -1,3 +1,7 @@
+/*
+  Repositorio.ts
+  Define operações básicas para qualquer forma de persistência.
+*/
 export interface Repositorio<T extends { id: string }> {
   listar(): Promise<T[]>
   buscarPorId(id: string): Promise<T | null>

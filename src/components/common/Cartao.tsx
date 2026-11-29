@@ -1,3 +1,7 @@
+/*
+  Cartao.tsx
+  Agrupa conteúdo relacionado em um cartão reutilizável.
+*/
 import type { ReactNode } from 'react'
 import { juntarClasses } from '../../utils/juntarClasses.ts'
 import estilos from './Cartao.module.css'
@@ -16,6 +20,7 @@ type PropriedadesCartao = {
   destaque?: boolean
 }
 
+// Agrupa conteúdo relacionado em uma área visual reutilizável.
 export function Cartao({ children, titulo, destaque = false }: PropriedadesCartao) {
   return (
     <article className={juntarClasses(estilos.cartao, destaque && estilos.destaque)}>

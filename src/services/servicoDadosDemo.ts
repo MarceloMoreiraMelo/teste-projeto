@@ -1,3 +1,7 @@
+/*
+  servicoDadosDemo.ts
+  Inicializa, migra e restaura os dados fictícios.
+*/
 import {
   agendamentosDemo,
   anamnesesDemo,
@@ -14,6 +18,7 @@ import {
   repositorioUsuarios,
 } from '../repositories/local-storage/repositorios.ts'
 
+// Completa registros criados por versões anteriores.
 async function migrarProcedimentosAntigos(): Promise<void> {
   const procedimentosSalvos = await repositorioProcedimentos.listar()
   const modelos = new Map(procedimentosDemo.map((item) => [item.id, item]))
@@ -45,6 +50,7 @@ async function migrarProcedimentosAntigos(): Promise<void> {
   }
 }
 
+// Cria dados fictícios se ainda não existirem no navegador.
 export async function inicializarDadosDemo(): Promise<void> {
   await Promise.all([
     repositorioUsuarios.inicializar(usuariosDemo),
@@ -57,6 +63,7 @@ export async function inicializarDadosDemo(): Promise<void> {
   await migrarProcedimentosAntigos()
 }
 
+// Substitui alterações locais pelos dados fictícios originais.
 export async function restaurarDadosDemo(): Promise<void> {
   await Promise.all([
     repositorioUsuarios.restaurar(usuariosDemo),

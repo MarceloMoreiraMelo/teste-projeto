@@ -1,3 +1,7 @@
+/*
+  CampoData.tsx
+  Permite digitar uma data brasileira ou escolhê-la pelo calendário.
+*/
 import { useRef, type ChangeEvent } from 'react'
 import { Botao } from './Botao.tsx'
 import estilosCampo from './Campo.module.css'
@@ -15,6 +19,7 @@ type PropriedadesCampoData = {
   max?: string
 }
 
+// Renderiza o campo de data brasileira e o botão do calendário.
 export function CampoData({
   id,
   rotulo,
@@ -27,10 +32,12 @@ export function CampoData({
 }: PropriedadesCampoData) {
   const seletorData = useRef<HTMLInputElement>(null)
 
+  // Aplica a máscara enquanto a pessoa digita a data.
   function alterar(evento: ChangeEvent<HTMLInputElement>) {
     onChange(mascararDataBrasileira(evento.target.value))
   }
 
+  // Abre o calendário do navegador e preserva a data selecionada.
   function abrirSeletor() {
     const seletor = seletorData.current
     if (!seletor) return

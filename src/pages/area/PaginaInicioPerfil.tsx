@@ -1,3 +1,7 @@
+/*
+  PaginaInicioPerfil.tsx
+  Apresenta atalhos diferentes conforme o perfil conectado.
+*/
 import { Navigate, useNavigate } from 'react-router-dom'
 import { useAutenticacao } from '../../hooks/useAutenticacao.ts'
 import { Botao, Cartao, TituloSecao } from '../../components/common/index.ts'
@@ -28,6 +32,7 @@ const conteudoPorPerfil = {
   },
 }
 
+// Mostra os atalhos adequados ao perfil conectado.
 export function PaginaInicioPerfil() {
   const navegar = useNavigate()
   const { usuario, sair } = useAutenticacao()
@@ -42,6 +47,7 @@ export function PaginaInicioPerfil() {
 
   const conteudo = conteudoPorPerfil[usuario.perfil]
 
+  // Encerra a sessão e retorna à página de acesso.
   async function encerrarSessao() {
     await sair()
     navegar('/entrar', { replace: true })

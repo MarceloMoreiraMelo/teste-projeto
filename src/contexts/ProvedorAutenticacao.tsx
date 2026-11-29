@@ -1,3 +1,7 @@
+/*
+  ProvedorAutenticacao.tsx
+  Carrega a sessão e oferece ações de autenticação às telas.
+*/
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { Usuario } from '../models/Usuario.ts'
 import { ContextoAutenticacao, type EstadoAutenticacao } from './ContextoAutenticacao.ts'
@@ -17,10 +21,12 @@ type PropriedadesProvedor = {
   children: ReactNode
 }
 
+// Transforma uma falha em mensagem simples para exibição.
 function mensagemDoErro(erro: unknown): string {
   return erro instanceof Error ? erro.message : 'Ocorreu um erro inesperado ao acessar os dados.'
 }
 
+// Compartilha a sessão e as ações de autenticação com as telas.
 export function ProvedorAutenticacao({ children }: PropriedadesProvedor) {
   const [usuario, definirUsuario] = useState<Usuario | null>(null)
   const [carregando, definirCarregando] = useState(true)
@@ -29,6 +35,7 @@ export function ProvedorAutenticacao({ children }: PropriedadesProvedor) {
   useEffect(() => {
     let componenteAtivo = true
 
+    // Carrega a sessão salva quando o provedor de autenticação é iniciado.
     async function iniciar() {
       try {
         await inicializarDadosDemo()

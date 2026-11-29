@@ -1,3 +1,7 @@
+/*
+  CampoTexto.tsx
+  Cria campos de formulário com rótulos e dicas.
+*/
 import type { InputHTMLAttributes } from 'react'
 import { juntarClasses } from '../../utils/juntarClasses.ts'
 import estilos from './Campo.module.css'
@@ -17,6 +21,7 @@ type PropriedadesCampoTexto = {
   mensagemErro?: string
 } & Omit<InputHTMLAttributes<HTMLInputElement>, 'id'>
 
+// Renderiza um campo de uma linha com rótulo, dica e erro acessíveis.
 export function CampoTexto({
   id,
   rotulo,

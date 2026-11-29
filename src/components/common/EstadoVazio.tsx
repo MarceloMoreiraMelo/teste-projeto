@@ -1,3 +1,7 @@
+/*
+  EstadoVazio.tsx
+  Explica quando uma lista não possui itens para mostrar.
+*/
 import type { ReactNode } from 'react'
 import estilos from './EstadoVazio.module.css'
 
@@ -14,6 +18,7 @@ type PropriedadesEstadoVazio = {
   children?: ReactNode
 }
 
+// Explica que não há itens e orienta a próxima ação.
 export function EstadoVazio({ titulo, descricao, children }: PropriedadesEstadoVazio) {
   return (
     <div className={estilos.caixa}>

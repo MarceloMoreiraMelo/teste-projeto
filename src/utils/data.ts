@@ -1,3 +1,7 @@
+/*
+  data.ts
+  Converte e valida datas brasileiras e formato interno ISO.
+*/
 export function mascararDataBrasileira(valor: string): string {
   const digitos = valor.replace(/\D/g, '').slice(0, 8)
 
@@ -6,6 +10,7 @@ export function mascararDataBrasileira(valor: string): string {
   return `${digitos.slice(0, 2)}/${digitos.slice(2, 4)}/${digitos.slice(4)}`
 }
 
+// Valida a data brasileira e converte para ISO.
 export function converterDataBrasileiraParaISO(valor: string): string | null {
   const partes = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(valor)
   if (!partes) return null
@@ -29,6 +34,7 @@ export function converterDataBrasileiraParaISO(valor: string): string | null {
   return `${anoTexto}-${mesTexto}-${diaTexto}`
 }
 
+// Converte uma data ISO para dia, mês e ano.
 export function formatarDataBrasileira(dataISO: string): string {
   const partes = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dataISO)
   if (!partes) return ''

@@ -1,3 +1,7 @@
+/*
+  servicoAutenticacao.ts
+  Aplica regras de login, cadastro, sessão e perfil.
+*/
 import { SENHA_DEMONSTRACAO } from '../config/autenticacaoDemo.ts'
 import type { Sessao } from '../models/Sessao.ts'
 import type { Usuario } from '../models/Usuario.ts'
@@ -13,6 +17,7 @@ export class ErroAutenticacao extends Error {
   }
 }
 
+// Valida uma conta fictícia e inicia sua sessão.
 export async function entrar(email: string, senha: string): Promise<Usuario> {
   const emailNormalizado = email.trim().toLocaleLowerCase('pt-BR')
   const usuarios = await repositorioUsuarios.listar()
@@ -29,6 +34,7 @@ export async function entrar(email: string, senha: string): Promise<Usuario> {
   return usuario
 }
 
+// Valida e cria uma conta de cliente demonstrativa.
 export async function registrarCliente(dados: {
   nome: string
   email: string
@@ -62,6 +68,7 @@ export async function registrarCliente(dados: {
   return usuario
 }
 
+// Recupera o usuário ligado à sessão salva.
 export async function usuarioDaSessao(): Promise<Usuario | null> {
   const sessoes = await repositorioSessoes.listar()
   const sessao = sessoes[0]
@@ -79,11 +86,13 @@ export async function usuarioDaSessao(): Promise<Usuario | null> {
   return usuario
 }
 
+// Encerra a sessão demonstrativa.
 export async function sair(): Promise<void> {
   const sessoes: Sessao[] = await repositorioSessoes.listar()
   await Promise.all(sessoes.map((sessao) => repositorioSessoes.excluir(sessao.id)))
 }
 
+// Valida e atualiza nome e telefone do cliente.
 export async function atualizarPerfilCliente(
   usuario: Usuario,
   dados: { nome: string; telefone: string },

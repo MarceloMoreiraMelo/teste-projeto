@@ -1,3 +1,7 @@
+/*
+  servicoAgenda.ts
+  Aplica regras de consulta, bloqueio, liberação e cancelamento da agenda.
+*/
 import { REGRAS_NEGOCIO } from '../config/regrasNegocio.ts'
 import type { Agendamento } from '../models/Agendamento.ts'
 import type { BloqueioHorario } from '../models/BloqueioHorario.ts'
@@ -24,16 +28,19 @@ export type AgendaProfissional = {
   bloqueios: BloqueioHorario[]
 }
 
+// Verifica se dois períodos de tempo têm algum trecho em comum.
 function sobrepostos(inicioA: number, fimA: number, inicioB: number, fimB: number): boolean {
   return inicioA < fimB && fimA > inicioB
 }
 
+// Confirma que o perfil pode realizar a operação de gestão.
 function validarGestor(usuario: Usuario): void {
   if (usuario.perfil !== 'PROFISSIONAL' && usuario.perfil !== 'ADMINISTRADOR') {
     throw new Error('Somente profissionais e administração podem gerenciar a agenda.')
   }
 }
 
+// Impede que um profissional altere a agenda de outra pessoa.
 function validarAcessoAoProfissional(usuario: Usuario, profissionalId: string): void {
   validarGestor(usuario)
   if (usuario.perfil === 'PROFISSIONAL' && usuario.id !== profissionalId) {
@@ -41,6 +48,7 @@ function validarAcessoAoProfissional(usuario: Usuario, profissionalId: string): 
   }
 }
 
+// Localiza e valida um profissional que pode atender.
 async function obterProfissionalAtivo(profissionalId: string): Promise<Profissional> {
   const profissional = await repositorioUsuarios.buscarPorId(profissionalId)
   if (!profissional || !profissional.ativo || profissional.perfil !== 'PROFISSIONAL') {
@@ -53,6 +61,7 @@ async function obterProfissionalAtivo(profissionalId: string): Promise<Profissio
   }
 }
 
+// Gera uma data local sem deslocamento de fuso.
 function obterDiaLocal(data: Date): string {
   const ano = data.getFullYear()
   const mes = String(data.getMonth() + 1).padStart(2, '0')
@@ -60,6 +69,7 @@ function obterDiaLocal(data: Date): string {
   return `${ano}-${mes}-${dia}`
 }
 
+// Rejeita datas incompletas ou inexistentes.
 function validarDataDaAgenda(data: string): Date {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(data)) {
     throw new Error('Selecione uma data válida para consultar a agenda.')
@@ -73,6 +83,7 @@ function validarDataDaAgenda(data: string): Date {
   return dataLocal
 }
 
+// Reúne atendimentos e bloqueios respeitando as permissões.
 export async function listarAgendaProfissional(
   usuario: Usuario,
   profissionalId: string,
@@ -123,6 +134,7 @@ export async function listarAgendaProfissional(
   }
 }
 
+// Confirma que o período solicitado pode ser bloqueado.
 function validarIntervalo(inicioTexto: string, fimTexto: string): { inicio: Date; fim: Date } {
   const inicio = new Date(inicioTexto)
   const fim = new Date(fimTexto)
@@ -161,6 +173,7 @@ function validarIntervalo(inicioTexto: string, fimTexto: string): { inicio: Date
   return { inicio, fim }
 }
 
+// Cria um bloqueio após validar perfil, horário e conflitos.
 export async function criarBloqueioAgenda(
   usuario: Usuario,
   profissionalId: string,
@@ -209,6 +222,7 @@ export async function criarBloqueioAgenda(
   })
 }
 
+// Remove um bloqueio da agenda autorizada.
 export async function liberarBloqueioAgenda(
   usuario: Usuario,
   profissionalId: string,
@@ -222,6 +236,7 @@ export async function liberarBloqueioAgenda(
   await repositorioBloqueios.excluir(bloqueioId)
 }
 
+// Cancela um atendimento futuro pela área de gestão.
 export async function cancelarAgendamentoGerenciado(
   usuario: Usuario,
   profissionalId: string,

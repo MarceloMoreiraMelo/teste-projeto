@@ -1,3 +1,7 @@
+/*
+  PaginaAgenda.tsx
+  Consulta a agenda e permite gerenciar bloqueios e cancelamentos.
+*/
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
@@ -28,6 +32,7 @@ import estilos from './PaginaAgenda.module.css'
 
 type ModoVisualizacao = 'dia' | 'semana'
 
+// Converte uma data para ano-mês-dia no horário local.
 function dataLocal(data: Date): string {
   const ano = data.getFullYear()
   const mes = String(data.getMonth() + 1).padStart(2, '0')
@@ -35,6 +40,7 @@ function dataLocal(data: Date): string {
   return `${ano}-${mes}-${dia}`
 }
 
+// Escolhe o próximo dia permitido para um bloqueio.
 function dataInicialBloqueio(): string {
   const data = new Date()
   data.setDate(data.getDate() + 1)
@@ -42,11 +48,13 @@ function dataInicialBloqueio(): string {
   return dataLocal(data)
 }
 
+// Converte uma data ISO para uma data local.
 function dataDoCampo(valor: string): Date {
   const [ano, mes, dia] = valor.split('-').map(Number)
   return new Date(ano, mes - 1, dia)
 }
 
+// Calcula os dias exibidos na semana da agenda.
 function dataDaSemana(data: Date): Date[] {
   const segunda = new Date(data.getFullYear(), data.getMonth(), data.getDate())
   const deslocamento = (segunda.getDay() + 6) % 7
@@ -59,10 +67,12 @@ function dataDaSemana(data: Date): Date[] {
   })
 }
 
+// Apresenta uma data por extenso em português.
 function formatarDataCompleta(data: string): string {
   return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'full' }).format(dataDoCampo(data))
 }
 
+// Exibe o horário com relógio de 24 horas.
 function formatarHora(data: string): string {
   return new Intl.DateTimeFormat('pt-BR', {
     hour: '2-digit',
@@ -71,6 +81,7 @@ function formatarHora(data: string): string {
   }).format(new Date(data))
 }
 
+// Insere os dois-pontos enquanto a hora é digitada.
 function mascararHorario(valor: string): string {
   const digitos = valor.replace(/\D/g, '').slice(0, 4)
   return digitos.length > 2
@@ -78,6 +89,7 @@ function mascararHorario(valor: string): string {
     : digitos
 }
 
+// Cria opções de horário em intervalos de meia hora.
 function gerarHorarios(inicioMinutos: number, fimMinutos: number): string[] {
   const horarios: string[] = []
   for (let minutos = inicioMinutos; minutos <= fimMinutos; minutos += 30) {
@@ -88,10 +100,12 @@ function gerarHorarios(inicioMinutos: number, fimMinutos: number): string[] {
   return horarios
 }
 
+// Escolhe uma mensagem simples quando uma operação falha.
 function erroEmTexto(erro: unknown): string {
   return erro instanceof Error ? erro.message : 'Não foi possível carregar a agenda.'
 }
 
+// Carrega a agenda e coordena as ações de bloqueio e cancelamento.
 export function PaginaAgenda() {
   const navegar = useNavigate()
   const { usuario } = useAutenticacao()
@@ -120,6 +134,7 @@ export function PaginaAgenda() {
   const [erro, definirErro] = useState<string | null>(null)
   const [mensagem, definirMensagem] = useState<string | null>(null)
 
+  // Atualiza o início e ajusta o fim para permanecer depois dele.
   function selecionarHoraInicio(horario: string) {
     definirHoraInicio(horario)
     if (horaFim <= horario) {
@@ -204,12 +219,14 @@ export function PaginaAgenda() {
     })
   }, [agenda, diasVisiveis])
 
+  // Move a data de referência uma semana para frente ou para trás.
   function alterarSemana(direcao: number) {
     const novaData = dataDoCampo(dataSelecionadaISO ?? hojeISO)
     novaData.setDate(novaData.getDate() + direcao * 7)
     definirDataSelecionada(formatarDataBrasileira(dataLocal(novaData)))
   }
 
+  // Valida os dados e solicita ao serviço a criação do bloqueio.
   async function enviarBloqueio(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault()
     if (!usuario || !profissionalId) return
@@ -239,6 +256,7 @@ export function PaginaAgenda() {
     }
   }
 
+  // Pede confirmação e libera o período bloqueado.
   async function removerBloqueio(bloqueio: BloqueioHorario) {
     if (!usuario || !profissionalId || !window.confirm('Deseja liberar este horário?')) return
     definirErro(null)
@@ -252,6 +270,7 @@ export function PaginaAgenda() {
     }
   }
 
+  // Aplica a antecedência mínima ao cancelamento do cliente.
   async function cancelarAgendamento(agendamentoId: string) {
     if (!usuario || !profissionalId || !window.confirm('Deseja cancelar este atendimento?')) return
     definirErro(null)
@@ -265,6 +284,7 @@ export function PaginaAgenda() {
     }
   }
 
+  // Retorna ao início da área profissional ou administrativa.
   function voltar() {
     navegar(usuario?.perfil === 'PROFISSIONAL' ? '/profissional' : '/administrador')
   }
@@ -500,6 +520,7 @@ export function PaginaAgenda() {
   )
 }
 
+// Verifica se o atendimento ocupa um horário da agenda.
 function statusAtivo(status: StatusAgendamento): boolean {
   return status === 'AGUARDANDO_CONFIRMACAO' || status === 'CONFIRMADO'
 }

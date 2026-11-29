@@ -1,3 +1,7 @@
+/*
+  RepositorioAgendamento.ts
+  Define consultas de agendamentos por cliente e profissional.
+*/
 import type { Agendamento } from '../../models/Agendamento.ts'
 import type { Repositorio } from './Repositorio.ts'
 

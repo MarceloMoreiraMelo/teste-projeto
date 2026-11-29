@@ -1,3 +1,7 @@
+/*
+  ContextoAutenticacao.ts
+  Define os dados e as ações compartilhados pela sessão.
+*/
 import { createContext } from 'react'
 import type { Usuario } from '../models/Usuario.ts'
 

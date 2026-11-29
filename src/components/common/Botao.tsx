@@ -1,3 +1,7 @@
+/*
+  Botao.tsx
+  Padroniza os botões e suas variações visuais.
+*/
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { juntarClasses } from '../../utils/juntarClasses.ts'
 import estilos from './Botao.module.css'
@@ -20,6 +24,7 @@ type PropriedadesBotao = {
   tamanho?: 'normal' | 'pequeno'
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'>
 
+// Renderiza um botão padronizado com a ação recebida da tela.
 export function Botao({
   children,
   variante = 'primario',

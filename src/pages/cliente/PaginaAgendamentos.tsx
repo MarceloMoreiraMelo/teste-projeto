@@ -1,3 +1,7 @@
+/*
+  PaginaAgendamentos.tsx
+  Mostra os próximos atendimentos e o histórico do cliente.
+*/
 import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Aviso, Botao, Carregando, Cartao, EstadoVazio, TituloSecao } from '../../components/common/index.ts'
@@ -11,10 +15,12 @@ import {
 import { formatarPreco } from '../../utils/moeda.ts'
 import estilos from './PaginaAgendamentos.module.css'
 
+// Escolhe uma mensagem simples quando uma operação falha.
 function erroEmTexto(erro: unknown): string {
   return erro instanceof Error ? erro.message : 'Não foi possível consultar os agendamentos.'
 }
 
+// Formata data e horário em português no padrão de 24 horas.
 function dataEHora(inicio: string): string {
   return new Intl.DateTimeFormat('pt-BR', {
     dateStyle: 'full',
@@ -23,6 +29,7 @@ function dataEHora(inicio: string): string {
   }).format(new Date(inicio))
 }
 
+// Carrega os próximos atendimentos e o histórico do cliente.
 export function PaginaAgendamentos() {
   const navegar = useNavigate()
   const { usuario } = useAutenticacao()
@@ -49,6 +56,7 @@ export function PaginaAgendamentos() {
     void Promise.resolve().then(carregar)
   }, [carregar])
 
+  // Pede confirmação e solicita o cancelamento do atendimento.
   async function cancelar(id: string) {
     if (!usuario || !window.confirm('Deseja cancelar este agendamento?')) return
 
@@ -71,6 +79,7 @@ export function PaginaAgendamentos() {
   )
   const historico = agendamentos.filter((item) => !proximos.includes(item))
 
+  // Monta as informações e ações de um atendimento.
   function cartaoAgendamento(agendamento: AgendamentoComDetalhes) {
     const podeCancelar =
       (agendamento.status === 'CONFIRMADO' || agendamento.status === 'AGUARDANDO_CONFIRMACAO') &&

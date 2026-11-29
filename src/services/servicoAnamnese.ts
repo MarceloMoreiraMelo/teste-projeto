@@ -1,3 +1,7 @@
+/*
+  servicoAnamnese.ts
+  Salva a ficha e controla o acesso autorizado do profissional.
+*/
 import type { Anamnese } from '../models/Anamnese.ts'
 import type { Usuario } from '../models/Usuario.ts'
 import {
@@ -11,10 +15,12 @@ export type AnamneseProfissional = {
   anamnese: Anamnese
 }
 
+// Busca a ficha demonstrativa de um cliente.
 export async function obterAnamnese(clienteId: string): Promise<Anamnese | null> {
   return repositorioAnamneses.buscarPorCliente(clienteId)
 }
 
+// Valida e grava respostas e autorização de compartilhamento.
 export async function salvarAnamnese(
   clienteId: string,
   respostas: Record<string, string | boolean>,
@@ -42,6 +48,7 @@ export async function salvarAnamnese(
     : repositorioAnamneses.criar(dados)
 }
 
+// Autoriza a leitura somente com vínculo e consentimento.
 export async function obterAnamneseParaProfissional(
   profissional: Usuario,
   clienteId: string,

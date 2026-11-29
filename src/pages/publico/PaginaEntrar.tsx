@@ -1,3 +1,7 @@
+/*
+  PaginaEntrar.tsx
+  Apresenta o acesso demonstrativo e o cadastro de clientes.
+*/
 import { useEffect, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { SENHA_DEMONSTRACAO } from '../../config/autenticacaoDemo.ts'
@@ -13,10 +17,12 @@ const contasDemo = [
   { perfil: 'Administrador', email: 'admin@clinicaelegance.test' },
 ]
 
+// Transforma uma falha em mensagem simples para exibição.
 function mensagemDoErro(erro: unknown): string {
   return erro instanceof Error ? erro.message : 'Não foi possível iniciar a sessão demonstrativa.'
 }
 
+// Controla o acesso demonstrativo e o cadastro de clientes.
 export function PaginaEntrar() {
   const navegar = useNavigate()
   const { usuario, carregando, erroInicializacao, entrar, registrarCliente, restaurarDemo } = useAutenticacao()
@@ -35,6 +41,7 @@ export function PaginaEntrar() {
     }
   }, [usuario, navegar])
 
+  // Valida os campos e tenta iniciar uma sessão demonstrativa.
   async function enviarFormulario(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault()
     definirErro(null)
@@ -57,12 +64,14 @@ export function PaginaEntrar() {
     }
   }
 
+  // Preenche o formulário com uma conta fictícia para facilitar o teste.
   function selecionarConta(emailDaConta: string) {
     definirEmail(emailDaConta)
     definirSenha(SENHA_DEMONSTRACAO)
     definirErro(null)
   }
 
+  // Recarrega os dados fictícios originais para reiniciar a demonstração.
   async function restaurar() {
     definirErro(null)
     definirMensagem(null)

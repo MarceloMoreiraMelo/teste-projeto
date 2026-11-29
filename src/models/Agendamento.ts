@@ -1,3 +1,7 @@
+/*
+  Agendamento.ts
+  Define os dados guardados para cada atendimento.
+*/
 import type { Entidade } from './Entidade.ts'
 import type { StatusAgendamento } from '../types/StatusAgendamento.ts'
 

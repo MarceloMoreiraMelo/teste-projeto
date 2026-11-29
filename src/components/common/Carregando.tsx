@@ -1,3 +1,7 @@
+/*
+  Carregando.tsx
+  Mostra que uma consulta ainda está em andamento.
+*/
 import estilos from './Carregando.module.css'
 
 /*
@@ -12,6 +16,7 @@ type PropriedadesCarregando = {
   texto?: string
 }
 
+// Mostra uma indicação visual enquanto os dados são carregados.
 export function Carregando({ texto = 'Carregando...' }: PropriedadesCarregando) {
   return (
     <div className={estilos.caixa} role="status">

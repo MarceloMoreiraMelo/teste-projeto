@@ -1,3 +1,7 @@
+/*
+  PaginaInicioCliente.tsx
+  Apresenta os serviços da clínica como vitrine.
+*/
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Aviso, Botao, Carregando, EstadoVazio } from '../../components/common/index.ts'
@@ -7,10 +11,12 @@ import { listarProcedimentos } from '../../services/servicoProcedimentos.ts'
 import { formatarPreco } from '../../utils/moeda.ts'
 import estilos from './PaginaInicioCliente.module.css'
 
+// Escolhe uma mensagem simples quando uma operação falha.
 function erroEmTexto(erro: unknown): string {
   return erro instanceof Error ? erro.message : 'Não foi possível carregar os serviços.'
 }
 
+// Carrega e apresenta os serviços disponíveis para o cliente.
 export function PaginaInicioCliente() {
   const navegar = useNavigate()
   const { usuario, sair } = useAutenticacao()
@@ -21,6 +27,7 @@ export function PaginaInicioCliente() {
   useEffect(() => {
     let ativo = true
 
+    // Busca os serviços ativos para montar a vitrine.
     async function carregarProcedimentos() {
       try {
         const lista = await listarProcedimentos()
@@ -40,11 +47,13 @@ export function PaginaInicioCliente() {
     return null
   }
 
+  // Encerra a sessão e retorna à página de acesso.
   async function encerrarSessao() {
     await sair()
     navegar('/entrar', { replace: true })
   }
 
+  // Abre o agendamento com o serviço escolhido.
   function irParaAgendamento(procedimentoId: string) {
     navegar(`/cliente/agendar?procedimentoId=${encodeURIComponent(procedimentoId)}`)
   }

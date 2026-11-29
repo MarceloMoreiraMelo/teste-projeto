@@ -1,12 +1,18 @@
+/*
+  servicoProfissionais.ts
+  Aplica regras de cadastro e ativação de profissionais.
+*/
 import type { Profissional, Usuario } from '../models/Usuario.ts'
 import { repositorioUsuarios } from '../repositories/local-storage/repositorios.ts'
 
+// Confirma que somente a administração executa esta operação.
 function validarAdministrador(usuario: Usuario): void {
   if (usuario.perfil !== 'ADMINISTRADOR') {
     throw new Error('Somente a administração pode gerenciar profissionais.')
   }
 }
 
+// Converte um usuário validado para o modelo de profissional.
 function comoProfissional(usuario: Usuario): Profissional {
   if (usuario.perfil !== 'PROFISSIONAL') {
     throw new Error('O cadastro informado não é de um profissional.')
@@ -18,6 +24,7 @@ function comoProfissional(usuario: Usuario): Profissional {
   }
 }
 
+// Lista profissionais para a administração.
 export async function listarProfissionaisGestao(usuario: Usuario): Promise<Profissional[]> {
   validarAdministrador(usuario)
   const usuarios = await repositorioUsuarios.listar()
@@ -27,6 +34,7 @@ export async function listarProfissionaisGestao(usuario: Usuario): Promise<Profi
     .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'))
 }
 
+// Valida e salva o cadastro do profissional.
 export async function salvarProfissional(
   administrador: Usuario,
   dados: {
@@ -80,6 +88,7 @@ export async function salvarProfissional(
   }))
 }
 
+// Ativa ou inativa sem excluir os dados do profissional.
 export async function alterarStatusProfissional(
   administrador: Usuario,
   profissionalId: string,

@@ -1,3 +1,7 @@
+/*
+  servicoAgendamentos.ts
+  Consulta horários livres e aplica regras de agendamento.
+*/
 import { REGRAS_NEGOCIO } from '../config/regrasNegocio.ts'
 import type { Agendamento } from '../models/Agendamento.ts'
 import type { Profissional, Usuario } from '../models/Usuario.ts'
@@ -25,6 +29,7 @@ export type HorarioDisponivel = {
 
 const statusQueOcupamAgenda: StatusAgendamento[] = ['AGUARDANDO_CONFIRMACAO', 'CONFIRMADO']
 
+// Detecta se dois intervalos de atendimento se cruzam.
 function intervalosSeSobrepoem(
   inicioA: number,
   fimA: number,
@@ -34,11 +39,13 @@ function intervalosSeSobrepoem(
   return inicioA < fimB && fimA > inicioB
 }
 
+// Monta uma data local com a hora informada.
 function dataNoHorario(data: string, minutosDoDia: number): Date {
   const [ano, mes, dia] = data.split('-').map(Number)
   return new Date(ano, mes - 1, dia, Math.floor(minutosDoDia / 60), minutosDoDia % 60, 0, 0)
 }
 
+// Converte uma data para ano-mês-dia local.
 function dataLocalDaData(data: Date): string {
   const ano = data.getFullYear()
   const mes = String(data.getMonth() + 1).padStart(2, '0')
@@ -46,6 +53,7 @@ function dataLocalDaData(data: Date): string {
   return `${ano}-${mes}-${dia}`
 }
 
+// Formata a hora para exibição no relógio de 24 horas.
 function formatarHorario(data: Date): string {
   return new Intl.DateTimeFormat('pt-BR', {
     hour: '2-digit',
@@ -59,11 +67,13 @@ export type AgendamentoComDetalhes = Agendamento & {
   profissionalNome: string
 }
 
+// Busca os atendimentos pertencentes a um cliente.
 export async function listarAgendamentosDoCliente(clienteId: string): Promise<Agendamento[]> {
   const itens = await repositorioAgendamentos.listarPorCliente(clienteId)
   return itens.sort((a, b) => Date.parse(a.inicio) - Date.parse(b.inicio))
 }
 
+// Acrescenta nomes de serviço e profissional aos atendimentos.
 export async function listarAgendamentosComDetalhes(clienteId: string): Promise<AgendamentoComDetalhes[]> {
   const [agendamentos, procedimentos, usuarios] = await Promise.all([
     listarAgendamentosDoCliente(clienteId),
@@ -82,6 +92,7 @@ export async function listarAgendamentosComDetalhes(clienteId: string): Promise<
   }))
 }
 
+// Retorna profissionais ativos para marcação.
 export async function listarProfissionaisAtivos(): Promise<Profissional[]> {
   const usuarios = await repositorioUsuarios.listar()
   return usuarios.filter(
@@ -90,6 +101,7 @@ export async function listarProfissionaisAtivos(): Promise<Profissional[]> {
   )
 }
 
+// Calcula horários livres considerando duração e conflitos.
 export async function consultarHorariosDisponiveis(
   data: string,
   procedimentoId: string,
@@ -172,6 +184,7 @@ export async function consultarHorariosDisponiveis(
   return horarios
 }
 
+// Valida as regras do cliente e grava um horário disponível.
 export async function criarAgendamento(
   cliente: Usuario,
   procedimentoId: string,
@@ -223,6 +236,7 @@ export async function criarAgendamento(
   })
 }
 
+// Aplica a antecedência mínima ao cancelamento do cliente.
 export async function cancelarAgendamento(
   clienteId: string,
   agendamentoId: string,

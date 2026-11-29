@@ -1,3 +1,7 @@
+/*
+  RepositorioLocalStorage.ts
+  Implementa o repositório usando o armazenamento do navegador.
+*/
 import type { Entidade } from '../../models/Entidade.ts'
 import type { Repositorio } from '../interfaces/Repositorio.ts'
 

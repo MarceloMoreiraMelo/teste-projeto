@@ -1,3 +1,7 @@
+/*
+  Aviso.tsx
+  Exibe mensagens informativas, de sucesso ou de erro.
+*/
 import { juntarClasses } from '../../utils/juntarClasses.ts'
 import estilos from './Aviso.module.css'
 
@@ -13,6 +17,7 @@ type PropriedadesAviso = {
   tom?: 'informacao' | 'sucesso' | 'erro'
 }
 
+// Mostra uma mensagem com o tom visual escolhido.
 export function Aviso({ texto, tom = 'informacao' }: PropriedadesAviso) {
   const classeDoTom =
     tom === 'sucesso' ? estilos.sucesso : tom === 'erro' ? estilos.erro : estilos.informacao

@@ -1,3 +1,7 @@
+/*
+  PaginaClientesProfissional.tsx
+  Lista clientes com atendimentos confirmados ou concluídos do profissional.
+*/
 import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Aviso, Botao, Carregando, Cartao, EstadoVazio, TituloSecao } from '../../components/common/index.ts'
@@ -8,10 +12,12 @@ import {
 } from '../../services/servicoClientesProfissional.ts'
 import estilos from './PaginaClientesProfissional.module.css'
 
+// Escolhe uma mensagem simples quando uma operação falha.
 function erroEmTexto(erro: unknown): string {
   return erro instanceof Error ? erro.message : 'Não foi possível consultar os clientes.'
 }
 
+// Formata data e horário em português no padrão de 24 horas.
 function dataEHora(inicio: string): string {
   return new Intl.DateTimeFormat('pt-BR', {
     dateStyle: 'full',
@@ -20,6 +26,7 @@ function dataEHora(inicio: string): string {
   }).format(new Date(inicio))
 }
 
+// Carrega os clientes vinculados e apresenta as opções permitidas.
 export function PaginaClientesProfissional() {
   const navegar = useNavigate()
   const { usuario } = useAutenticacao()

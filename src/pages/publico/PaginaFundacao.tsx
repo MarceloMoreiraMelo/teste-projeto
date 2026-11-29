@@ -1,3 +1,7 @@
+/*
+  PaginaFundacao.tsx
+  Apresenta a entrada pública e as áreas disponíveis.
+*/
 import { useNavigate } from 'react-router-dom'
 import { Botao, Cartao, TituloSecao } from '../../components/common/index.ts'
 import estilos from './PaginaFundacao.module.css'
@@ -17,6 +21,7 @@ const areas = [
   },
 ]
 
+// Apresenta a página pública e os caminhos de acesso à demonstração.
 export function PaginaFundacao() {
   const navegar = useNavigate()
 

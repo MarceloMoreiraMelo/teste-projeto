@@ -1,3 +1,7 @@
+/*
+  PaginaAgendamentosClinica.tsx
+  Lista atendimentos da clínica e permite cancelamento administrativo.
+*/
 import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Aviso, Botao, Carregando, Cartao, EstadoVazio, TituloSecao } from '../../components/common/index.ts'
@@ -11,10 +15,12 @@ import {
 import { formatarPreco } from '../../utils/moeda.ts'
 import estilos from './PaginaAgendamentosClinica.module.css'
 
+// Escolhe uma mensagem simples quando uma operação falha.
 function erroEmTexto(erro: unknown): string {
   return erro instanceof Error ? erro.message : 'Não foi possível consultar os agendamentos.'
 }
 
+// Formata data e horário em português no padrão de 24 horas.
 function dataEHora(inicio: string): string {
   return new Intl.DateTimeFormat('pt-BR', {
     dateStyle: 'full',
@@ -23,10 +29,12 @@ function dataEHora(inicio: string): string {
   }).format(new Date(inicio))
 }
 
+// Converte o estado interno do atendimento em texto legível.
 function nomeStatus(status: StatusAgendamento): string {
   return status.replaceAll('_', ' ').toLocaleLowerCase('pt-BR')
 }
 
+// Carrega e gerencia os atendimentos de todos os profissionais.
 export function PaginaAgendamentosClinica() {
   const navegar = useNavigate()
   const { usuario } = useAutenticacao()
@@ -53,6 +61,7 @@ export function PaginaAgendamentosClinica() {
     void Promise.resolve().then(carregar)
   }, [carregar])
 
+  // Pede confirmação e cancela o atendimento pela administração.
   async function cancelar(agendamento: AgendamentoDaClinica) {
     if (!usuario || !window.confirm(`Deseja cancelar o atendimento de ${agendamento.clienteNome}?`)) return
     definirErro(null)

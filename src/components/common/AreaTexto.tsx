@@ -1,3 +1,7 @@
+/*
+  AreaTexto.tsx
+  Cria um campo de texto com várias linhas e rótulo acess?vel.
+*/
 import type { TextareaHTMLAttributes } from 'react'
 import { juntarClasses } from '../../utils/juntarClasses.ts'
 import estilos from './Campo.module.css'
@@ -17,6 +21,7 @@ type PropriedadesAreaTexto = {
   mensagemErro?: string
 } & Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'id'>
 
+// Renderiza um campo de texto com várias linhas e rótulo acessível.
 export function AreaTexto({
   id,
   rotulo,

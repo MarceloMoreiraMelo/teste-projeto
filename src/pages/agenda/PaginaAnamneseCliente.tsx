@@ -1,3 +1,7 @@
+/*
+  PaginaAnamneseCliente.tsx
+  Exibe para leitura a anamnese autorizada de um cliente.
+*/
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Aviso, Botao, Carregando, Cartao, EstadoVazio, TituloSecao } from '../../components/common/index.ts'
@@ -16,15 +20,18 @@ const rotulos: Record<string, string> = {
   descricaoAlergias: 'Descrição das alergias',
 }
 
+// Converte respostas booleanas em Sim ou Não para leitura.
 function formatarResposta(valor: string | boolean): string {
   if (typeof valor === 'boolean') return valor ? 'Sim' : 'Não'
   return valor.trim() || 'Não informado'
 }
 
+// Escolhe uma mensagem simples quando uma operação falha.
 function erroEmTexto(erro: unknown): string {
   return erro instanceof Error ? erro.message : 'Não foi possível consultar a anamnese.'
 }
 
+// Carrega a anamnese somente depois de verificar vínculo e consentimento.
 export function PaginaAnamneseCliente() {
   const navegar = useNavigate()
   const { clienteId = '' } = useParams()
@@ -35,6 +42,7 @@ export function PaginaAnamneseCliente() {
 
   useEffect(() => {
     let ativo = true
+    // Verifica o vínculo e o consentimento antes de buscar a ficha.
     async function carregar() {
       if (!usuario || !clienteId) {
         definirErro('Não foi possível identificar o cliente.')

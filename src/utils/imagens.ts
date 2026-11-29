@@ -1,6 +1,11 @@
+/*
+  imagens.ts
+  Valida imagens e as prepara para o armazenamento demonstrativo.
+*/
 const TAMANHO_MAXIMO_IMAGEM = 1024 * 1024
 const TIPOS_IMAGEM_PERMITIDOS = ['image/jpeg', 'image/png', 'image/webp']
 
+// Confere tipo e tamanho do arquivo antes de usá-lo.
 export function validarArquivoDeImagem(arquivo: File): void {
   if (!TIPOS_IMAGEM_PERMITIDOS.includes(arquivo.type)) {
     throw new Error('Escolha uma imagem JPG, PNG ou WebP.')
@@ -10,6 +15,7 @@ export function validarArquivoDeImagem(arquivo: File): void {
   }
 }
 
+// Lê uma imagem para exibição e armazenamento local.
 export function lerImagemComoDataUrl(arquivo: File): Promise<string> {
   validarArquivoDeImagem(arquivo)
 

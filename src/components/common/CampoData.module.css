@@ -1,3 +1,7 @@
+/*
+  CampoData.module.css
+  Define estilos responsivos para os elementos de CampoData.module.
+*/
 .linhaData {
   position: relative;
   display: flex;

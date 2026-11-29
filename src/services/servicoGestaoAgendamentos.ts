@@ -1,3 +1,7 @@
+/*
+  servicoGestaoAgendamentos.ts
+  Aplica permissões e regras administrativas dos atendimentos.
+*/
 import { REGRAS_NEGOCIO } from '../config/regrasNegocio.ts'
 import type { Agendamento } from '../models/Agendamento.ts'
 import type { Usuario } from '../models/Usuario.ts'
@@ -13,12 +17,14 @@ export type AgendamentoDaClinica = Agendamento & {
   profissionalNome: string
 }
 
+// Confirma que somente a administração executa esta operação.
 function validarAdministrador(usuario: Usuario): void {
   if (usuario.perfil !== 'ADMINISTRADOR') {
     throw new Error('Somente a administração pode gerenciar todos os agendamentos.')
   }
 }
 
+// Busca atendimentos e acrescenta nomes para a gestão.
 export async function listarAgendamentosDaClinica(
   administrador: Usuario,
 ): Promise<AgendamentoDaClinica[]> {
@@ -41,6 +47,7 @@ export async function listarAgendamentosDaClinica(
     .sort((a, b) => Date.parse(a.inicio) - Date.parse(b.inicio))
 }
 
+// Cancela atendimento futuro respeitando a antecedência mínima.
 export async function cancelarAgendamentoPelaAdministracao(
   administrador: Usuario,
   agendamentoId: string,

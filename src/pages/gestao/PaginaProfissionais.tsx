@@ -1,3 +1,7 @@
+/*
+  PaginaProfissionais.tsx
+  Permite cadastrar, editar, inativar e reativar profissionais.
+*/
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Aviso, Botao, CampoTexto, Carregando, Cartao, EstadoVazio, TituloSecao } from '../../components/common/index.ts'
@@ -10,12 +14,14 @@ import {
 } from '../../services/servicoProfissionais.ts'
 import estilos from './PaginaProfissionais.module.css'
 
+// Escolhe uma mensagem simples quando uma operação falha.
 function erroEmTexto(erro: unknown): string {
   return erro instanceof Error ? erro.message : 'Não foi possível gerenciar os profissionais.'
 }
 
 const formularioInicial = { id: '', nome: '', email: '', telefone: '', especialidade: '' }
 
+// Gerencia cadastro, edição e ativação de profissionais.
 export function PaginaProfissionais() {
   const navegar = useNavigate()
   const { usuario } = useAutenticacao()
@@ -42,6 +48,7 @@ export function PaginaProfissionais() {
     void Promise.resolve().then(carregar)
   }, [carregar])
 
+  // Valida os campos e salva o profissional pelo serviço de domínio.
   async function salvar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault()
     if (!usuario) return
@@ -60,6 +67,7 @@ export function PaginaProfissionais() {
     }
   }
 
+  // Pede confirmação e ativa ou inativa o profissional escolhido.
   async function alterarStatus(profissional: Profissional) {
     if (!usuario) return
     const acao = profissional.ativo ? 'inativar' : 'reativar'

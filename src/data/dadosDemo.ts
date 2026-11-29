@@ -1,3 +1,7 @@
+/*
+  dadosDemo.ts
+  Define os clientes, profissionais, serviços e registros iniciais fictícios.
+*/
 import type { Agendamento } from '../models/Agendamento.ts'
 import type { Anamnese } from '../models/Anamnese.ts'
 import type { BloqueioHorario } from '../models/BloqueioHorario.ts'
@@ -65,6 +69,7 @@ export const procedimentosDemo: Procedimento[] = [
   },
 ]
 
+// Cria uma data futura fictícia para os exemplos iniciais.
 function dataFutura(dias: number, hora: number): string {
   const data = new Date()
   data.setDate(data.getDate() + dias)

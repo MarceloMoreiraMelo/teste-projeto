@@ -1,3 +1,7 @@
+/*
+  PaginaProcedimentos.tsx
+  Permite cadastrar, editar, arquivar e restaurar serviços.
+*/
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Aviso, Botao, CampoTexto, Carregando, Cartao, EstadoVazio, TituloSecao } from '../../components/common/index.ts'
@@ -13,6 +17,7 @@ import { lerImagemComoDataUrl } from '../../utils/imagens.ts'
 import { formatarPreco, reaisParaCentavos } from '../../utils/moeda.ts'
 import estilos from './PaginaProcedimentos.module.css'
 
+// Escolhe uma mensagem simples quando uma operação falha.
 function erroEmTexto(erro: unknown): string {
   return erro instanceof Error ? erro.message : 'Não foi possível gerenciar os procedimentos.'
 }
@@ -26,6 +31,7 @@ const formularioVazio = {
   imagem: null as string | null,
 }
 
+// Gerencia cadastro, edição, imagem e arquivamento dos serviços.
 export function PaginaProcedimentos() {
   const navegar = useNavigate()
   const { usuario } = useAutenticacao()
@@ -51,6 +57,7 @@ export function PaginaProcedimentos() {
     void Promise.resolve().then(carregar)
   }, [carregar])
 
+  // Valida o formulário e grava o serviço pelo serviço de domínio.
   async function salvar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault()
     if (!usuario) return
@@ -76,6 +83,7 @@ export function PaginaProcedimentos() {
     }
   }
 
+  // Preenche o formulário com os dados do serviço escolhido.
   function editar(procedimento: Procedimento) {
     definirFormulario({
       id: procedimento.id,
@@ -89,6 +97,7 @@ export function PaginaProcedimentos() {
     definirMensagem(null)
   }
 
+  // Valida e carrega a imagem selecionada para a prévia.
   async function selecionarImagem(arquivo: File | undefined) {
     if (!arquivo) return
     try {
@@ -100,6 +109,7 @@ export function PaginaProcedimentos() {
     }
   }
 
+  // Desativa o serviço sem apagar os agendamentos antigos.
   async function excluir(procedimento: Procedimento) {
     if (!usuario || !window.confirm(
       `Excluir "${procedimento.nome}" dos novos agendamentos? O histórico será mantido.`,
@@ -117,6 +127,7 @@ export function PaginaProcedimentos() {
     }
   }
 
+  // Ativa novamente um serviço arquivado.
   async function restaurar(procedimento: Procedimento) {
     if (!usuario) return
     definirErro(null)
@@ -133,6 +144,7 @@ export function PaginaProcedimentos() {
   const ativos = procedimentos.filter((item) => item.ativo)
   const arquivados = procedimentos.filter((item) => !item.ativo)
 
+  // Monta a linha do serviço e as ações disponíveis para seu estado.
   function linhaProcedimento(procedimento: Procedimento, arquivado = false) {
     return (
       <div className={estilos.linha} key={procedimento.id}>

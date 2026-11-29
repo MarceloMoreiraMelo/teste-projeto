@@ -1,3 +1,7 @@
+/*
+  Usuario.ts
+  Define os dados comuns e específicos dos perfis.
+*/
 import type { PerfilUsuario } from '../types/PerfilUsuario.ts'
 import type { Entidade } from './Entidade.ts'
 

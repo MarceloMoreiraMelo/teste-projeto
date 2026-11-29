@@ -1,3 +1,7 @@
+/*
+  PaginaAgendamentosClinica.module.css
+  Define estilos responsivos para os elementos de PaginaAgendamentosClinica.module.
+*/
 .pagina {
   width: min(100% - 2rem, var(--largura-pagina));
   margin: 0 auto;
