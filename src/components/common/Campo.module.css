@@ -1,0 +1,51 @@
+/*
+  Campo.module.css
+  Estilo compartilhado pelos campos de texto, área de texto e lista de seleção.
+  Os três precisam parecer da mesma família: rótulo, caixa branca e recado de erro.
+*/
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  width: 100%;
+}
+
+.rotulo {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.entrada {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+  background: var(--branco);
+}
+
+.entrada:focus {
+  border-color: var(--azul);
+  outline: none;
+}
+
+.entradaErro {
+  border-color: var(--erro);
+}
+
+/* A área de texto precisa crescer para baixo. A caixa de uma linha continua com a altura do toque. */
+textarea.entrada {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.dica {
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
+.erro {
+  color: var(--erro);
+  font-size: 0.875rem;
+}

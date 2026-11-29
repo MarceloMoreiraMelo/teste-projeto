@@ -1,0 +1,31 @@
+.pagina {
+  width: min(100% - 2rem, var(--largura-pagina));
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.formulario {
+  display: grid;
+  gap: 1rem;
+}
+
+.opcao {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.opcao input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.2rem;
+  accent-color: var(--azul);
+}

@@ -1,0 +1,91 @@
+/*
+  global.css
+  Estilo de base de todas as telas.
+  Primeiro traz as cores do arquivo de variáveis.
+  Depois zera margens que o navegador colocaria sozinho.
+  Os componentes têm o próprio estilo. Este arquivo só cuida do que é comum.
+*/
+
+@import './variaveis.css';
+
+/* A borda e o espaço interno passam a contar dentro da largura. Isso evita caixas maiores do que a tela. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Impede o celular de aumentar o texto sozinho quando a pessoa gira o aparelho. */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--grafite);
+  background: var(--marfim);
+}
+
+/* O espaçamento dos títulos e parágrafos fica sob nosso controle, não no padrão do navegador. */
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--azul);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+/* No notebook o título principal pode ser um pouco maior. No celular ele continua menor. */
+@media (min-width: 768px) {
+  h1 {
+    font-size: 2.125rem;
+  }
+}
+
+a {
+  color: var(--azul);
+  font-weight: 600;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Contorno champanhe quando a pessoa navega com a tecla Tab. Ajuda quem não usa o mouse. */
+:focus-visible {
+  outline: 3px solid var(--champanhe);
+  outline-offset: 2px;
+}
+
+/* Quem pediu menos movimento no sistema não vê animação. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

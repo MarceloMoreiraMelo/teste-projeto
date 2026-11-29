@@ -1,0 +1,25 @@
+/*
+  EstadoVazio.module.css
+  Espaço calmo para quando uma lista ainda não tem itens.
+  A borda tracejada mostra que o lugar existe, mas está sem conteúdo.
+*/
+
+.caixa {
+  padding: var(--espaco-4) var(--espaco-3);
+  border: 1px dashed var(--borda);
+  border-radius: var(--raio);
+  background: var(--branco);
+  text-align: center;
+}
+
+.titulo {
+  margin-bottom: var(--espaco-1);
+}
+
+.descricao {
+  color: var(--texto-suave);
+}
+
+.acao {
+  margin-top: var(--espaco-3);
+}

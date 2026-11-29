@@ -1,0 +1,16 @@
+/*
+  TituloSecao.module.css
+  Espaço entre o título e o texto de apoio.
+  O texto de apoio é mais suave que o título, para a hierarquia ficar clara.
+*/
+
+.bloco {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+}
+
+.descricao {
+  max-width: 40rem;
+  color: var(--texto-suave);
+}

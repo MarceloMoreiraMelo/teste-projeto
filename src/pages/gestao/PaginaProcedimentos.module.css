@@ -1,0 +1,108 @@
+.pagina {
+  width: min(100% - 2rem, var(--largura-pagina));
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.conteudo {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.formulario {
+  display: grid;
+  gap: 1rem;
+}
+
+.lista {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.linha {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+  background: var(--branco);
+}
+
+.detalhes {
+  display: grid;
+  gap: 0.25rem;
+  color: var(--texto-suave);
+}
+
+.miniatura,
+.miniaturaVazia {
+  width: 100%;
+  max-width: 12rem;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--raio-pequeno);
+  object-fit: cover;
+  background: var(--cinza-claro);
+}
+
+.miniaturaVazia {
+  display: grid;
+  place-items: center;
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
+.campoImagem {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.campoImagem label {
+  font-weight: 600;
+}
+
+.campoImagem p {
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
+.previaImagem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.previaImagem img {
+  width: 100%;
+  max-width: 18rem;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--raio-pequeno);
+  object-fit: cover;
+  background: var(--cinza-claro);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@media (min-width: 760px) {
+  .conteudo {
+    grid-template-columns: minmax(17rem, 0.8fr) minmax(0, 1.2fr);
+  }
+
+  .linha {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}

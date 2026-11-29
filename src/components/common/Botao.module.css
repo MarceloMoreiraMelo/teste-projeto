@@ -1,0 +1,61 @@
+/*
+  Botao.module.css
+  Aparência do botão.
+  O azul é a cor de ação. O botão secundário fica cinza e não compete com o principal.
+  A altura mínima de 44 pixels deixa o toque confortável no celular.
+*/
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-1);
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--raio-pequeno);
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.primario {
+  background: var(--azul);
+  color: var(--branco);
+}
+
+.primario:hover {
+  background: var(--azul-escuro);
+}
+
+.secundario {
+  background: var(--cinza-claro);
+  color: var(--grafite);
+  border-color: var(--borda);
+}
+
+.secundario:hover {
+  background: #e6e8eb;
+}
+
+.larguraTotal {
+  width: 100%;
+}
+
+.pequeno {
+  min-height: 36px;
+  padding: 0 0.875rem;
+  font-size: 0.875rem;
+}
+
+.botao:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.botao:focus-visible {
+  outline: 3px solid var(--champanhe);
+  outline-offset: 2px;
+}

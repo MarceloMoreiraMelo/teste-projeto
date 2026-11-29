@@ -1,0 +1,20 @@
+/*
+  Cartao.module.css
+  Caixa branca com borda discreta.
+  A faixa champanhe é só um detalhe. A cor de ação continua sendo o azul.
+*/
+
+.cartao {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: var(--espaco-3);
+}
+
+.destaque {
+  border-top: 3px solid var(--champanhe);
+}
+
+.titulo {
+  margin-bottom: var(--espaco-2);
+}

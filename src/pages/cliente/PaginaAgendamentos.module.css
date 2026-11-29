@@ -1,0 +1,29 @@
+.pagina {
+  width: min(100% - 2rem, var(--largura-pagina));
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.lista {
+  display: grid;
+  gap: 1rem;
+}
+
+.detalhes {
+  display: grid;
+  gap: 0.4rem;
+  color: var(--texto-suave);
+}
+
+.acoes {
+  margin-top: 1rem;
+}

@@ -1,0 +1,18 @@
+.pagina {
+  width: min(100% - 2rem, var(--largura-pagina));
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.formulario {
+  display: grid;
+  gap: 1rem;
+}

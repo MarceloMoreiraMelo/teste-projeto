@@ -1,0 +1,27 @@
+/*
+  Aviso.module.css
+  Faixas de recado.
+  Sucesso, erro e informação usam cores diferentes para a pessoa entender o tom sem ler só a cor.
+  O texto também muda. A cor não é a única pista.
+*/
+
+.aviso {
+  padding: 0.875rem 1rem;
+  border-radius: var(--raio-pequeno);
+  border: 1px solid transparent;
+}
+
+.informacao {
+  background: var(--azul-claro);
+  color: var(--azul);
+}
+
+.sucesso {
+  background: var(--sucesso-fundo);
+  color: var(--sucesso);
+}
+
+.erro {
+  background: var(--erro-fundo);
+  color: var(--erro);
+}

@@ -1,0 +1,36 @@
+/*
+  Etiqueta.module.css
+  Uma marca pequena de status.
+  As cores têm nome visual, não nome de regra de negócio.
+  Mais tarde, um agendamento pode usar a etiqueta azul, a neutra, a champanhe ou a de erro.
+*/
+
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 0.625rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.azul {
+  background: var(--azul-claro);
+  color: var(--azul);
+}
+
+.neutro {
+  background: var(--cinza-claro);
+  color: var(--texto-suave);
+}
+
+.champanhe {
+  background: var(--champanhe-claro);
+  color: #5c4620;
+}
+
+.erro {
+  background: var(--erro-fundo);
+  color: var(--erro);
+}

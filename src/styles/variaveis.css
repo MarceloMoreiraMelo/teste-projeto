@@ -1,0 +1,49 @@
+/*
+  variaveis.css
+  Aqui ficam as cores, a fonte e as medidas usadas no sistema inteiro.
+  Um apelido como --azul guarda o valor uma vez.
+  Os outros arquivos usam var(--azul) em vez de repetir o código da cor.
+  Para trocar a cor de toda a clínica, mude só este arquivo.
+
+  Paleta pedida para a Clínica Elegance:
+  - Azul principal: #1F4E78  (cor dos botões e títulos)
+  - Marfim:         #FAF8F4  (fundo das páginas)
+  - Branco:         #FFFFFF  (cartões e campos)
+  - Cinza claro:    #F0F1F3  (áreas secundárias)
+  - Grafite:        #292D32  (texto)
+  - Champanhe:      #D8C3A5  (detalhe elegante, sem virar a cor de ação)
+*/
+
+:root {
+  --azul: #1f4e78;
+  --azul-escuro: #183f60;
+  --azul-claro: #dde8f3;
+  --marfim: #faf8f4;
+  --branco: #ffffff;
+  --cinza-claro: #f0f1f3;
+  --grafite: #292d32;
+  --texto-suave: #5f6b7a;
+  --champanhe: #d8c3a5;
+  --champanhe-claro: #f3eadb;
+  --borda: #d9dce1;
+  --erro: #b3261e;
+  --erro-fundo: #f6dedc;
+  --sucesso: #1b5e20;
+  --sucesso-fundo: #e7f4ea;
+
+  /* Cantos levemente arredondados. O cartão é um pouco mais redondo que o botão. */
+  --raio: 12px;
+  --raio-pequeno: 8px;
+
+  /* Espaços repetidos. 1rem vale cerca de 16 pixels. */
+  --espaco-1: 0.5rem;
+  --espaco-2: 1rem;
+  --espaco-3: 1.5rem;
+  --espaco-4: 2rem;
+  --espaco-5: 3rem;
+
+  /* Largura máxima do miolo da página, para o texto não esticar demais no monitor. */
+  --largura-pagina: 960px;
+
+  --fonte: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}

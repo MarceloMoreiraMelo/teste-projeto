@@ -1,0 +1,88 @@
+.pagina {
+  display: grid;
+  min-height: 100svh;
+  background: var(--marfim);
+}
+
+.painelMarca {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  color: var(--branco);
+  background: var(--azul);
+}
+
+.marca {
+  color: var(--champanhe);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tituloPainel {
+  color: var(--branco);
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+}
+
+.textoPainel {
+  max-width: 32rem;
+  color: #e7edf3;
+}
+
+.areaFormulario {
+  display: grid;
+  align-content: center;
+  width: min(100% - 2rem, 32rem);
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.formulario {
+  display: grid;
+  gap: 1rem;
+}
+
+.contas {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.conta {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.875rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+  background: var(--branco);
+}
+
+.conta p {
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
+.textoAjuda {
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
+.acoesSecundarias {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 800px) {
+  .pagina {
+    grid-template-columns: minmax(18rem, 0.85fr) minmax(24rem, 1fr);
+  }
+
+  .painelMarca {
+    min-height: 100svh;
+    padding: 4rem;
+  }
+}
