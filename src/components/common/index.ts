@@ -8,6 +8,7 @@
 export { AreaTexto } from './AreaTexto.tsx'
 export { Aviso } from './Aviso.tsx'
 export { Botao } from './Botao.tsx'
+export { CampoData } from './CampoData.tsx'
 export { CampoTexto } from './CampoTexto.tsx'
 export { Carregando } from './Carregando.tsx'
 export { Cartao } from './Cartao.tsx'

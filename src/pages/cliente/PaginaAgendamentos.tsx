@@ -16,7 +16,11 @@ function erroEmTexto(erro: unknown): string {
 }
 
 function dataEHora(inicio: string): string {
-  return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'full', timeStyle: 'short' }).format(new Date(inicio))
+  return new Intl.DateTimeFormat('pt-BR', {
+    dateStyle: 'full',
+    timeStyle: 'short',
+    hourCycle: 'h23',
+  }).format(new Date(inicio))
 }
 
 export function PaginaAgendamentos() {

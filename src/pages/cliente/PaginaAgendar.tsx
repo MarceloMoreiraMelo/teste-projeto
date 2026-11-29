@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { Aviso, Botao, CampoTexto, Carregando, Cartao, Selecao, TituloSecao } from '../../components/common/index.ts'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Aviso, Botao, CampoData, Carregando, Cartao, Selecao, TituloSecao } from '../../components/common/index.ts'
 import type { Procedimento } from '../../models/Procedimento.ts'
 import type { Profissional } from '../../models/Usuario.ts'
 import { useAutenticacao } from '../../hooks/useAutenticacao.ts'
@@ -11,6 +11,7 @@ import {
   type HorarioDisponivel,
 } from '../../services/servicoAgendamentos.ts'
 import { listarProcedimentos } from '../../services/servicoProcedimentos.ts'
+import { converterDataBrasileiraParaISO, formatarDataBrasileira } from '../../utils/data.ts'
 import { formatarPreco } from '../../utils/moeda.ts'
 import estilos from './PaginaAgendar.module.css'
 
@@ -26,21 +27,33 @@ function erroEmTexto(erro: unknown): string {
 }
 
 function formatarData(inicio: string): string {
-  return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long' }).format(new Date(inicio))
+  return new Intl.DateTimeFormat('pt-BR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  }).format(new Date(inicio))
 }
 
 function formatarHora(inicio: string): string {
-  return new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' }).format(new Date(inicio))
+  return new Intl.DateTimeFormat('pt-BR', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).format(new Date(inicio))
 }
 
 export function PaginaAgendar() {
   const navegar = useNavigate()
+  const [parametros] = useSearchParams()
+  const procedimentoSolicitadoId = parametros.get('procedimentoId') ?? ''
   const { usuario } = useAutenticacao()
   const [procedimentos, definirProcedimentos] = useState<Procedimento[]>([])
   const [profissionais, definirProfissionais] = useState<Profissional[]>([])
   const [procedimentoId, definirProcedimentoId] = useState('')
   const [profissionalId, definirProfissionalId] = useState('')
-  const [data, definirData] = useState(() => dataLocal(new Date(Date.now() + 86_400_000)))
+  const [data, definirData] = useState(() =>
+    formatarDataBrasileira(dataLocal(new Date(Date.now() + 86_400_000))),
+  )
   const [horarios, definirHorarios] = useState<HorarioDisponivel[]>([])
   const [horarioSelecionado, definirHorarioSelecionado] = useState('')
   const [carregando, definirCarregando] = useState(true)
@@ -54,6 +67,10 @@ export function PaginaAgendar() {
     maximo.setDate(maximo.getDate() + 60)
     return { minimo: dataLocal(hoje), maximo: dataLocal(maximo) }
   })
+  const dataISO = converterDataBrasileiraParaISO(data)
+  const dataDentroDoLimite = dataISO !== null &&
+    dataISO >= limitesData.minimo &&
+    dataISO <= limitesData.maximo
 
   useEffect(() => {
     let ativo = true
@@ -65,11 +82,16 @@ export function PaginaAgendar() {
           listarProfissionaisAtivos(),
         ])
         if (ativo) {
-          definirProcedimentos(listaProcedimentos.filter((item) => item.ativo))
+          const procedimentosAtivos = listaProcedimentos.filter((item) => item.ativo)
+          definirProcedimentos(procedimentosAtivos)
           definirProfissionais(listaProfissionais)
-          definirProcedimentoId(listaProcedimentos.find((item) => item.ativo)?.id ?? '')
+          definirProcedimentoId(
+            procedimentosAtivos.find((item) => item.id === procedimentoSolicitadoId)?.id ??
+              procedimentosAtivos[0]?.id ??
+              '',
+          )
           definirProfissionalId(listaProfissionais[0]?.id ?? '')
-          if (!listaProcedimentos.some((item) => item.ativo) || listaProfissionais.length === 0) {
+          if (procedimentosAtivos.length === 0 || listaProfissionais.length === 0) {
             definirConsultando(false)
           }
         }
@@ -82,18 +104,19 @@ export function PaginaAgendar() {
 
     void carregarOpcoes()
     return () => { ativo = false }
-  }, [])
+  }, [procedimentoSolicitadoId])
 
   useEffect(() => {
     let ativo = true
 
-    if (!data || !procedimentoId || !profissionalId) {
+    if (!dataISO || !dataDentroDoLimite || !procedimentoId || !profissionalId) {
       return () => { ativo = false }
     }
+    const dataParaConsulta = dataISO
 
     async function consultar() {
       try {
-        const disponiveis = await consultarHorariosDisponiveis(data, procedimentoId, profissionalId)
+        const disponiveis = await consultarHorariosDisponiveis(dataParaConsulta, procedimentoId, profissionalId)
         if (ativo) definirHorarios(disponiveis)
       } catch (falha: unknown) {
         if (ativo) definirErro(erroEmTexto(falha))
@@ -104,10 +127,20 @@ export function PaginaAgendar() {
 
     void Promise.resolve().then(consultar)
     return () => { ativo = false }
-  }, [data, procedimentoId, profissionalId])
+  }, [dataISO, dataDentroDoLimite, procedimentoId, profissionalId])
 
   async function confirmarAgendamento() {
-    if (!usuario || !horarioSelecionado) {
+    if (!usuario) {
+      definirErro('Entre na sua conta para confirmar o agendamento.')
+      return
+    }
+
+    if (!dataISO || !dataDentroDoLimite) {
+      definirErro('Informe uma data válida no formato DD/MM/AAAA dentro do período disponível.')
+      return
+    }
+
+    if (!horarioSelecionado) {
       definirErro('Escolha um horário disponível para continuar.')
       return
     }
@@ -120,7 +153,7 @@ export function PaginaAgendar() {
       await criarAgendamento(usuario, procedimentoId, profissionalId, horarioSelecionado)
       definirSucesso('Agendamento confirmado. Você já pode consultá-lo em Meus agendamentos.')
       definirHorarioSelecionado('')
-      const atualizados = await consultarHorariosDisponiveis(data, procedimentoId, profissionalId)
+      const atualizados = await consultarHorariosDisponiveis(dataISO, procedimentoId, profissionalId)
       definirHorarios(atualizados)
     } catch (falha: unknown) {
       definirErro(erroEmTexto(falha))
@@ -189,7 +222,7 @@ export function PaginaAgendar() {
                   value={profissionalId}
                   opcoes={profissionais.map((item) => ({
                     valor: item.id,
-                    texto: `${item.nome} · ${item.especialidade ?? 'Profissional'}`,
+                    texto: item.nome,
                   }))}
                   onChange={(evento) => {
                     definirProfissionalId(evento.target.value)
@@ -197,18 +230,35 @@ export function PaginaAgendar() {
                     definirConsultando(true)
                   }}
                 />
-                <CampoTexto
+                {profissionalSelecionado?.especialidade ? (
+                  <p className={estilos.especialidade}>
+                    Especialidade: {profissionalSelecionado.especialidade}
+                  </p>
+                ) : null}
+                <CampoData
                   id="data"
                   rotulo="Data"
-                  type="date"
                   required
                   min={limitesData.minimo}
                   max={limitesData.maximo}
+                  dica={
+                    dataISO && !dataDentroDoLimite
+                      ? `Escolha uma data entre ${formatarDataBrasileira(limitesData.minimo)} e ${formatarDataBrasileira(limitesData.maximo)}.`
+                      : 'Formato: DD/MM/AAAA · agendamentos disponíveis nos próximos 60 dias.'
+                  }
                   value={data}
-                  onChange={(evento) => {
-                    definirData(evento.target.value)
+                  onChange={(valor) => {
+                    definirData(valor)
                     definirHorarioSelecionado('')
-                    definirConsultando(true)
+                    definirHorarios([])
+                    const dataConvertida = converterDataBrasileiraParaISO(valor)
+                    definirConsultando(
+                      Boolean(
+                        dataConvertida &&
+                        dataConvertida >= limitesData.minimo &&
+                        dataConvertida <= limitesData.maximo
+                      ),
+                    )
                   }}
                 />
                 <p>Atendimento de segunda a sábado, das 9h às 18h.</p>

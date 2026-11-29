@@ -37,6 +37,14 @@ npm run lint
 
 Os contratos em `repositories/interfaces` permitem trocar a persistência local por uma API no futuro. Nenhuma tela deve acessar o LocalStorage diretamente.
 
+## Responsividade
+
+As telas usam uma abordagem mobile first: formulários e cartões ficam em uma coluna em telas estreitas e se reorganizam em grades conforme há mais espaço. Botões e campos podem se ajustar e quebrar linha sem exigir rolagem horizontal.
+
+O layout foi verificado em larguras de 280 a 1920 pixels, incluindo celulares, tablets e desktops. Em telas baixas, o conteúdo continua acessível com rolagem vertical.
+
+As datas digitadas nos formulários de agendamento e bloqueio usam o padrão brasileiro `DD/MM/AAAA` e podem ser escolhidas pelo botão de calendário ao lado do campo. O sistema converte esse valor para ISO internamente ao consultar e salvar os dados. Os horários usam o padrão de 24 horas (`HH:mm`); na agenda, botões oferecem opções de início e fim a cada 30 minutos.
+
 ## Contas demonstrativas
 
 Use a senha `elegance24` com uma das contas fictícias:
@@ -58,6 +66,11 @@ Não use dados reais de saúde ou senhas reais. A autenticação e os dados loca
 - Cadastro fictício e atualização de perfil de cliente.
 - Anamnese demonstrativa com alerta de restrição e confirmação de autorização médica.
 - Agendamento com cálculo da duração e consulta de horários livres, sem sobreposição com atendimentos ou bloqueios.
+- Agenda diária e semanal para profissionais e administração, com cancelamento de atendimentos futuros.
+- Bloqueio e liberação de horários futuros em intervalos de 30 minutos, sem conflitos com atendimentos ou outros bloqueios.
+- Gestão administrativa de profissionais e agendamentos, com inativação sem apagar históricos.
+- Consulta profissional de clientes com atendimento confirmado ou concluído, sem exibir dados de saúde.
+- Consulta profissional à anamnese somente com atendimento confirmado/concluído e autorização explícita do cliente; a ficha é somente para leitura.
 - Cancelamento pelo cliente com antecedência mínima de 24 horas.
 - Consulta de próximos atendimentos e histórico.
 - Gestão de procedimentos pela administração e pelos profissionais.

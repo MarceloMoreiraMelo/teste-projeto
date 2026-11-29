@@ -1,0 +1,54 @@
+.pagina {
+  width: min(100% - 2rem, var(--largura-pagina));
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.lista {
+  display: grid;
+  min-width: 0;
+  gap: 0.75rem;
+}
+
+.linha {
+  display: grid;
+  min-width: 0;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+  background: var(--branco);
+}
+
+.detalhes {
+  display: grid;
+  min-width: 0;
+  gap: 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.detalhes > span,
+.nota {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.nota {
+  margin-top: 1rem;
+}
+
+@media (min-width: 700px) {
+  .linha {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}

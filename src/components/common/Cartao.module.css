@@ -5,10 +5,11 @@
 */
 
 .cartao {
+  min-width: 0;
   background: var(--branco);
   border: 1px solid var(--borda);
   border-radius: var(--raio);
-  padding: var(--espaco-3);
+  padding: clamp(1rem, 3vw, var(--espaco-3));
 }
 
 .destaque {

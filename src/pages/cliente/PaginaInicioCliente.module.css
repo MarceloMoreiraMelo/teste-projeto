@@ -1,0 +1,151 @@
+.pagina {
+  width: min(100% - 2rem, 1120px);
+  margin: 0 auto;
+  padding: 1.5rem 0 3rem;
+}
+
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--borda);
+}
+
+.cabecalho h1 {
+  margin-top: 0.15rem;
+}
+
+.sobretitulo {
+  color: var(--azul);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.email {
+  margin-top: 0.25rem;
+  color: var(--texto-suave);
+}
+
+.acoesCabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.imagemAusente {
+  display: grid;
+  min-height: 220px;
+  place-items: center;
+  background: linear-gradient(135deg, var(--azul-claro), var(--champanhe-claro));
+  color: var(--azul);
+  font-weight: 700;
+}
+
+.secaoServicos {
+  scroll-margin-top: 1rem;
+  padding-top: 2rem;
+}
+
+.cabecalhoSecao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.cabecalhoSecao h2 {
+  margin-top: 0.25rem;
+}
+
+.cabecalhoSecao > p {
+  max-width: 28rem;
+  color: var(--texto-suave);
+}
+
+.gradeServicos {
+  display: grid;
+  gap: 1rem;
+}
+
+.cartaoServico {
+  overflow: hidden;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--branco);
+  box-shadow: 0 4px 14px rgb(41 45 50 / 5%);
+}
+
+.imagemServico {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--cinza-claro);
+}
+
+.conteudoServico {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1rem;
+}
+
+.tituloServico {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.tituloServico h3 {
+  color: var(--azul);
+  font-size: 1.1rem;
+}
+
+.tituloServico span {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--cinza-claro);
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.descricaoServico {
+  min-height: 3rem;
+  color: var(--texto-suave);
+}
+
+.rodapeServico {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.rodapeServico > strong {
+  color: var(--azul);
+  font-size: 1.2rem;
+}
+
+@media (min-width: 700px) {
+  .gradeServicos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1020px) {
+  .gradeServicos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

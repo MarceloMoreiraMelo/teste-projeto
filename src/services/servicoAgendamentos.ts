@@ -47,7 +47,11 @@ function dataLocalDaData(data: Date): string {
 }
 
 function formatarHorario(data: Date): string {
-  return new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' }).format(data)
+  return new Intl.DateTimeFormat('pt-BR', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).format(data)
 }
 
 export type AgendamentoComDetalhes = Agendamento & {

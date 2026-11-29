@@ -6,6 +6,7 @@
 
 .cabecalho {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
   gap: 1rem;
@@ -87,12 +88,20 @@
 
 .grade {
   display: grid;
+  min-width: 0;
   gap: 1rem;
+}
+
+.especialidade {
+  margin-top: -0.75rem;
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
 }
 
 .horarios {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(5rem, 100%), 1fr));
   gap: 0.5rem;
 }
 
@@ -101,9 +110,11 @@
 }
 
 .resumo {
+  min-width: 0;
   padding: 1rem;
   border-radius: var(--raio-pequeno);
   background: var(--cinza-claro);
+  overflow-wrap: anywhere;
 }
 
 .acoes {
@@ -113,11 +124,17 @@
 }
 
 @media (min-width: 720px) {
+  .cartoesProcedimento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
   .grade {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .cartoesProcedimento {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .grade > :last-child {
+    grid-column: 1 / -1;
   }
 }

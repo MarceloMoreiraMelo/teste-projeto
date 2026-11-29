@@ -270,7 +270,7 @@ export function PaginaProcedimentos() {
             </form>
           </Cartao>
 
-          <div className={estilos.conteudo}>
+          <div className={estilos.listas}>
             <Cartao titulo="Procedimentos ativos">
               {ativos.length ? (
                 <div className={estilos.lista}>{ativos.map((item) => linhaProcedimento(item))}</div>

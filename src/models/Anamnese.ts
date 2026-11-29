@@ -5,4 +5,5 @@ export interface Anamnese extends Entidade {
   respostas: Record<string, string | boolean>
   necessitaAutorizacaoMedica: boolean
   autorizacaoMedicaConfirmada?: boolean
+  autorizacaoCompartilhamentoProfissional?: boolean
 }

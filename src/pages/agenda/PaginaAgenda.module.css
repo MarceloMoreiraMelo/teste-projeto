@@ -1,0 +1,185 @@
+.pagina {
+  width: min(100% - 2rem, var(--largura-pagina));
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.selecionarProfissional {
+  max-width: 32rem;
+  margin-bottom: 1rem;
+}
+
+.conteudoAgenda {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.controlesAgenda {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.navegacaoSemana,
+.alternarModo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.listaDias {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+}
+
+.dia {
+  display: grid;
+  min-width: 0;
+  gap: 0.65rem;
+}
+
+.dia h4 {
+  color: var(--azul);
+  text-transform: capitalize;
+}
+
+.diaVazio {
+  padding: 0.75rem;
+  border-radius: var(--raio-pequeno);
+  background: var(--cinza-claro);
+  color: var(--texto-suave);
+}
+
+.itemAgenda,
+.itemBloqueio {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(4.5rem, auto) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--azul);
+  border-radius: var(--raio-pequeno);
+  background: var(--branco);
+}
+
+.itemCancelado {
+  border-left-color: var(--texto-suave);
+  background: #f7f7f7;
+  color: var(--texto-suave);
+}
+
+.itemBloqueio {
+  border-left-color: var(--champanhe);
+}
+
+.horaAgenda {
+  display: grid;
+  align-content: center;
+  color: var(--azul);
+  font-variant-numeric: tabular-nums;
+}
+
+.horaAgenda span {
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
+.detalhesAgenda {
+  display: grid;
+  min-width: 0;
+  gap: 0.15rem;
+  overflow-wrap: anywhere;
+}
+
+.detalhesAgenda > span {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.itemAgenda > button,
+.itemBloqueio > button {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.formularioBloqueio {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+}
+
+.ajudaBloqueio {
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
+.seletorHorarios {
+  grid-column: 1 / -1;
+}
+
+.seletorHorarios summary {
+  width: fit-content;
+  color: var(--azul);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.opcoesHorario {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 520px) {
+  .itemAgenda,
+  .itemBloqueio {
+    grid-template-columns: minmax(4.5rem, 0.25fr) minmax(0, 1fr) auto;
+  }
+
+  .itemAgenda > button,
+  .itemBloqueio > button {
+    grid-column: auto;
+    justify-self: end;
+  }
+
+  .formularioBloqueio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ajudaBloqueio {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 760px) {
+  .controlesAgenda {
+    grid-template-columns: minmax(12rem, 0.7fr) minmax(0, 1.3fr);
+    align-items: end;
+  }
+
+  .alternarModo {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .conteudoAgenda {
+    grid-template-columns: minmax(0, 1.5fr) minmax(18rem, 0.7fr);
+    align-items: start;
+  }
+}

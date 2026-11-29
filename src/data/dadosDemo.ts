@@ -110,5 +110,6 @@ export const anamnesesDemo: Anamnese[] = [
       alergiasConhecidas: false,
     },
     necessitaAutorizacaoMedica: false,
+    autorizacaoCompartilhamentoProfissional: true,
   },
 ]

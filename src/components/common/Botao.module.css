@@ -11,11 +11,14 @@
   justify-content: center;
   gap: var(--espaco-1);
   min-height: 44px;
-  padding: 0 1.25rem;
+  max-width: 100%;
+  padding: 0 clamp(0.75rem, 3vw, 1.25rem);
   border: 1px solid transparent;
   border-radius: var(--raio-pequeno);
   font-weight: 600;
-  line-height: 1;
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
   text-decoration: none;
   cursor: pointer;
   transition: background 0.15s;

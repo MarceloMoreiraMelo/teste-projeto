@@ -21,6 +21,7 @@ html {
 }
 
 body {
+  min-width: 0;
   margin: 0;
   font-family: var(--fonte);
   font-weight: 400;
@@ -38,6 +39,26 @@ p {
   margin: 0;
 }
 
+#root {
+  min-height: 100svh;
+}
+
+main,
+section,
+article,
+header,
+form,
+fieldset {
+  min-width: 0;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
 h1,
 h2,
 h3 {
@@ -47,18 +68,11 @@ h3 {
 }
 
 h1 {
-  font-size: 1.75rem;
+  font-size: clamp(1.5rem, 4vw, 2.125rem);
 }
 
 h2 {
-  font-size: 1.25rem;
-}
-
-/* No notebook o título principal pode ser um pouco maior. No celular ele continua menor. */
-@media (min-width: 768px) {
-  h1 {
-    font-size: 2.125rem;
-  }
+  font-size: clamp(1.15rem, 3vw, 1.5rem);
 }
 
 a {
@@ -70,6 +84,7 @@ button,
 input,
 select,
 textarea {
+  max-width: 100%;
   font: inherit;
   color: inherit;
 }

@@ -19,6 +19,7 @@ export function PaginaAnamnese() {
   const [alergiasConhecidas, definirAlergiasConhecidas] = useState(false)
   const [descricaoAlergias, definirDescricaoAlergias] = useState('')
   const [autorizacao, definirAutorizacao] = useState(false)
+  const [autorizacaoCompartilhamento, definirAutorizacaoCompartilhamento] = useState(false)
   const [carregando, definirCarregando] = useState(true)
   const [salvando, definirSalvando] = useState(false)
   const [erro, definirErro] = useState<string | null>(null)
@@ -37,6 +38,7 @@ export function PaginaAnamnese() {
         definirAlergiasConhecidas(dados?.respostas.alergiasConhecidas === true)
         definirDescricaoAlergias(String(dados?.respostas.descricaoAlergias ?? ''))
         definirAutorizacao(dados?.autorizacaoMedicaConfirmada === true)
+        definirAutorizacaoCompartilhamento(dados?.autorizacaoCompartilhamentoProfissional === true)
       } catch (falha: unknown) {
         if (ativo) definirErro(erroEmTexto(falha))
       } finally {
@@ -64,6 +66,7 @@ export function PaginaAnamnese() {
           descricaoAlergias: descricaoAlergias.trim(),
         },
         autorizacao,
+        autorizacaoCompartilhamento,
       )
       definirAnamnese(salva)
       definirMensagem('Anamnese salva e atualizada.')
@@ -147,6 +150,15 @@ export function PaginaAnamnese() {
                 onChange={(evento) => definirDescricaoAlergias(evento.target.value)}
               />
             ) : null}
+
+            <label className={estilos.opcao}>
+              <input
+                type="checkbox"
+                checked={autorizacaoCompartilhamento}
+                onChange={(evento) => definirAutorizacaoCompartilhamento(evento.target.checked)}
+              />
+              Autorizo o profissional responsável por meus atendimentos a consultar esta anamnese. Posso retirar esta autorização a qualquer momento.
+            </label>
 
             {precisaAutorizacao && !autorizacao ? (
               <Aviso texto="O agendamento de procedimentos ficará indisponível até confirmar a autorização médica." />

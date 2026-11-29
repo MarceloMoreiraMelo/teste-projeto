@@ -15,7 +15,14 @@
 
 .lista {
   display: grid;
+  min-width: 0;
   gap: 1rem;
+}
+
+.lista > section {
+  display: grid;
+  min-width: 0;
+  gap: 0.75rem;
 }
 
 .detalhes {
@@ -24,6 +31,16 @@
   color: var(--texto-suave);
 }
 
+.detalhes p {
+  overflow-wrap: anywhere;
+}
+
 .acoes {
   margin-top: 1rem;
+}
+
+.cabecalho > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }

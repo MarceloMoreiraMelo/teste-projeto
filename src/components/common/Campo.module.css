@@ -18,6 +18,7 @@
 
 .entrada {
   width: 100%;
+  min-width: 0;
   min-height: 44px;
   padding: 0.625rem 0.75rem;
   border: 1px solid var(--borda);
@@ -38,6 +39,10 @@
 textarea.entrada {
   min-height: 7rem;
   resize: vertical;
+}
+
+input[type='file'].entrada {
+  padding: 0.5rem;
 }
 
 .dica {

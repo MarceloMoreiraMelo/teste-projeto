@@ -1,24 +1,30 @@
-import { useNavigate } from 'react-router-dom'
+import { Navigate, useNavigate } from 'react-router-dom'
 import { useAutenticacao } from '../../hooks/useAutenticacao.ts'
 import { Botao, Cartao, TituloSecao } from '../../components/common/index.ts'
 import { REGRAS_NEGOCIO } from '../../config/regrasNegocio.ts'
 import estilos from './PaginaInicioPerfil.module.css'
 
 const conteudoPorPerfil = {
-  CLIENTE: {
-    titulo: 'Área do cliente',
-    descricao: 'Acesse seus agendamentos, histórico, perfil e anamnese.',
-    itens: ['Agendamento e disponibilidade', 'Meus agendamentos e histórico', 'Perfil e anamnese'],
-  },
   PROFISSIONAL: {
     titulo: 'Área do profissional',
     descricao: 'Consulte a agenda e acompanhe os horários de atendimento.',
-    itens: ['Agenda diária e semanal', 'Atendimentos e clientes autorizados', 'Bloqueio e liberação de horários'],
+    itens: ['Agenda diária e semanal', 'Atendimentos e clientes vinculados', 'Bloqueio e liberação de horários'],
+    atalhos: [
+      { texto: 'Minha agenda', destino: '/profissional/agenda' },
+      { texto: 'Clientes vinculados', destino: '/profissional/clientes' },
+      { texto: 'Gerenciar procedimentos', destino: '/profissional/procedimentos' },
+    ],
   },
   ADMINISTRADOR: {
     titulo: 'Área administrativa',
     descricao: 'Gerencie os principais cadastros da clínica.',
     itens: ['Agendamentos', 'Procedimentos', 'Profissionais'],
+    atalhos: [
+      { texto: 'Agenda da clínica', destino: '/administrador/agenda' },
+      { texto: 'Agendamentos', destino: '/administrador/agendamentos' },
+      { texto: 'Gerenciar procedimentos', destino: '/administrador/procedimentos' },
+      { texto: 'Gerenciar profissionais', destino: '/administrador/profissionais' },
+    ],
   },
 }
 
@@ -28,6 +34,10 @@ export function PaginaInicioPerfil() {
 
   if (!usuario) {
     return null
+  }
+
+  if (usuario.perfil === 'CLIENTE') {
+    return <Navigate to="/cliente" replace />
   }
 
   const conteudo = conteudoPorPerfil[usuario.perfil]
@@ -59,18 +69,11 @@ export function PaginaInicioPerfil() {
           {conteudo.itens.map((item) => <li key={item}>{item}</li>)}
         </ul>
         <nav className={estilos.atalhos} aria-label="Atalhos da área">
-          {usuario.perfil === 'CLIENTE' ? (
-            <>
-              <Botao onClick={() => navegar('/cliente/agendar')}>Agendar procedimento</Botao>
-              <Botao variante="secundario" onClick={() => navegar('/cliente/agendamentos')}>Meus agendamentos</Botao>
-              <Botao variante="secundario" onClick={() => navegar('/cliente/anamnese')}>Anamnese</Botao>
-              <Botao variante="secundario" onClick={() => navegar('/cliente/perfil')}>Meu perfil</Botao>
-            </>
-          ) : (
-            <Botao onClick={() => navegar(`/${usuario.perfil === 'PROFISSIONAL' ? 'profissional' : 'administrador'}/procedimentos`)}>
-              Gerenciar procedimentos
+          {conteudo.atalhos.map((atalho) => (
+            <Botao key={atalho.destino} onClick={() => navegar(atalho.destino)}>
+              {atalho.texto}
             </Botao>
-          )}
+          ))}
         </nav>
         <p className={estilos.aviso}>
           Cancelamentos devem ser solicitados com pelo menos {REGRAS_NEGOCIO.antecedenciaCancelamentoHoras} horas de antecedência.
