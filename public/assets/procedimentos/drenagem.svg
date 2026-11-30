@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="fundo" x1="80" y1="12" x2="584" y2="372" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E6EEF2"/>
+      <stop offset="1" stop-color="#F3E9DA"/>
+    </linearGradient>
+    <linearGradient id="manto" x1="240" y1="128" x2="439" y2="336" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D8C3A5"/>
+      <stop offset="1" stop-color="#B89270"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#fundo)" d="M0 0h640v360H0z"/>
+  <circle cx="498" cy="52" r="126" fill="#fff" fill-opacity=".55"/>
+  <circle cx="100" cy="300" r="150" fill="#1F4E78" fill-opacity=".08"/>
+  <path d="M244 360c7-100 42-166 111-166s105 66 111 166H244Z" fill="url(#manto)"/>
+  <path d="M354 88c-42 0-68 34-68 85 0 41 20 73 52 82-6-22-5-42 4-61 8-18 25-32 48-40-3-41-16-66-36-66Z" fill="#292D32"/>
+  <path d="M336 171c0-42 14-66 39-66 26 0 40 24 40 66v19c0 40-17 68-40 68-22 0-39-28-39-68v-19Z" fill="#D8AD8B"/>
+  <path d="M323 360c15-35 45-56 88-56 43 0 74 21 91 56H323Z" fill="#1F4E78"/>
+  <path d="M136 149c22-21 49-31 79-31m269 114c24 7 42 21 55 42M171 229c14-8 29-12 46-12" stroke="#fff" stroke-linecap="round" stroke-opacity=".8" stroke-width="8"/>
+  <path d="M213 150c20 17 20 37 0 54m256-93c-20 17-20 37 0 54" stroke="#1F4E78" stroke-linecap="round" stroke-opacity=".45" stroke-width="5"/>
+  <circle cx="129" cy="280" r="8" fill="#D8C3A5"/>
+  <circle cx="526" cy="286" r="8" fill="#D8C3A5"/>
+</svg>

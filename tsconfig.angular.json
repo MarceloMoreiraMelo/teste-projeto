@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/angular",
+    "types": [],
+    "moduleResolution": "bundler",
+    "module": "ES2022",
+    "target": "ES2022",
+    "rewriteRelativeImportExtensions": true,
+    "verbatimModuleSyntax": false,
+    "noEmit": true,
+    "experimentalDecorators": true,
+    "useDefineForClassFields": true
+  },
+  "files": ["src/main.angular.ts"],
+  "include": ["src/**/*.d.ts"]
+}

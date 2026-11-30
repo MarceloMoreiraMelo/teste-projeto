@@ -7,8 +7,6 @@ import type { Anamnese } from '../models/Anamnese.ts'
 import type { BloqueioHorario } from '../models/BloqueioHorario.ts'
 import type { Procedimento } from '../models/Procedimento.ts'
 import type { Usuario } from '../models/Usuario.ts'
-import imagemLimpeza from '../assets/procedimentos/limpeza.svg'
-import imagemDrenagem from '../assets/procedimentos/drenagem.svg'
 
 const agora = new Date().toISOString()
 
@@ -53,7 +51,7 @@ export const procedimentosDemo: Procedimento[] = [
     descricao: 'Higienização e cuidado facial.',
     duracaoMinutos: 60,
     precoCentavos: 15000,
-    imagem: imagemLimpeza,
+    imagem: '/assets/procedimentos/limpeza.svg',
     ativo: true,
   },
   {
@@ -64,7 +62,7 @@ export const procedimentosDemo: Procedimento[] = [
     descricao: 'Técnica manual de massagem corporal.',
     duracaoMinutos: 50,
     precoCentavos: 18000,
-    imagem: imagemDrenagem,
+    imagem: '/assets/procedimentos/drenagem.svg',
     ativo: true,
   },
 ]

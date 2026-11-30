@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="fundo" x1="30" y1="18" x2="592" y2="350" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9F0F5"/>
+      <stop offset="1" stop-color="#F5EBDD"/>
+    </linearGradient>
+    <linearGradient id="rosto" x1="284" y1="94" x2="426" y2="302" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E6C7A7"/>
+      <stop offset="1" stop-color="#C99E79"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#fundo)" d="M0 0h640v360H0z"/>
+  <circle cx="478" cy="67" r="118" fill="#D8C3A5" fill-opacity=".4"/>
+  <circle cx="109" cy="308" r="140" fill="#1F4E78" fill-opacity=".08"/>
+  <path d="M214 360c11-70 63-112 132-112s119 42 130 112H214Z" fill="#1F4E78"/>
+  <path d="M286 182c0-59 27-102 68-102s69 43 69 102v33c0 52-31 89-69 89s-68-37-68-89v-33Z" fill="url(#rosto)"/>
+  <path d="M270 176c0-75 38-119 90-119 49 0 83 43 83 112-19-20-35-43-42-66-34 34-77 51-131 52Z" fill="#292D32"/>
+  <path d="M302 197c8-7 18-7 26 0m47 0c8-7 18-7 26 0" stroke="#674B3D" stroke-linecap="round" stroke-width="5"/>
+  <path d="M335 248c12 10 29 10 41 0" stroke="#A76757" stroke-linecap="round" stroke-width="5"/>
+  <path d="M183 118c15-19 31-28 48-30m229 82c14 3 28 11 40 25" stroke="#fff" stroke-linecap="round" stroke-opacity=".8" stroke-width="8"/>
+  <circle cx="178" cy="98" r="7" fill="#D8C3A5"/>
+  <circle cx="498" cy="216" r="7" fill="#D8C3A5"/>
+</svg>

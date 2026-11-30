@@ -89,6 +89,44 @@ textarea {
   color: inherit;
 }
 
+/* Mantém os campos comuns iguais, inclusive os que estão diretamente no formulário. */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  width: 100%;
+}
+
+.rotulo {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.entrada {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+  background: var(--branco);
+}
+
+.entrada:focus {
+  border-color: var(--azul);
+  outline: none;
+}
+
+textarea.entrada {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.dica {
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
 /* Contorno champanhe quando a pessoa navega com a tecla Tab. Ajuda quem não usa o mouse. */
 :focus-visible {
   outline: 3px solid var(--champanhe);
